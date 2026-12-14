@@ -50,6 +50,11 @@ tr.me td{background:color-mix(in srgb,var(--hot) 14%,transparent);font-weight:80
 .hi{display:grid;justify-items:center;gap:2px}
 .hi span{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
 .hi small{font-size:12px;color:var(--mute);white-space:nowrap}
+.odds{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.oo{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;text-align:center}
+.oo div{background:var(--bg);border-radius:10px;padding:6px 4px;display:grid}
+.oo b{font-size:18px}
+.oo small{font-size:12px;color:var(--mute)}
 .msg{padding:24px;text-align:center;color:var(--mute)}
 .foot{font-size:13px;color:var(--mute);margin-top:16px;text-align:center}
 button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
@@ -62,7 +67,7 @@ button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px
   <div class="hero" id="hero"><div><h2>Choose your team</h2><p>Live table, results and fixtures</p></div></div>
 </div></header>
 <main><div class="wrap" id="out"><div class="card msg">Loading…</div></div>
-<p class="foot">Data: ESPN public API. <button id="refresh">Refresh</button></p></main>
+<p class="foot">Data: ESPN public API. Odds are for information only. 18+ · BeGambleAware.org. <button id="refresh">Refresh</button></p></main>
 
 <script>
 {
@@ -97,7 +102,7 @@ function parse(ev,id){
   const st=(c.status||ev.status||{}).type||{};
   const H=side(h),A=side(a);const me=H.id==id?H:A,them=H.id==id?A:H;
   let res='';if(st.completed){const m=+me.score,t=+them.score;res=m>t?'W':m<t?'L':'D'}
-  return{date:ev.date,H,A,done:!!st.completed,state:st.state,detail:st.shortDetail||'',venue:(c.venue&&c.venue.fullName)||'',res,comp:(ev.league&&ev.league.abbreviation)||(ev.seasonType&&ev.seasonType.name)||''};
+  return{evId:ev.id,date:ev.date,H,A,done:!!st.completed,state:st.state,detail:st.shortDetail||'',venue:(c.venue&&c.venue.fullName)||'',res,comp:(ev.league&&ev.league.abbreviation)||(ev.seasonType&&ev.seasonType.name)||''};
 }
 function matchHTML(m,showScore){
   const s=showScore?`<div class="score">${esc(m.H.score)} – ${esc(m.A.score)}</div>`:`<div class="score">v</div>`;
@@ -125,16 +130,37 @@ async function show(id){
     ${live?`<div class="card"><h3>Live now · ${esc(live.detail)}</h3>${matchHTML(live,true)}</div>`:''}
     <div class="card"><h3>League position</h3><div class="big">${ord(me.rank)}</div><div class="sub">${esc(me.pts)} pts · ${esc(me.p)} played · GD ${esc(me.gd)}</div>
       <h3 style="margin-top:14px">Form (last 5)</h3><div class="form">${form.map(f=>`<span class="${f.res}">${f.res}</span>`).join('')||'<span class="sub">–</span>'}</div></div>
-    <div class="card"><h3>Last result${last&&last.comp?' · '+esc(last.comp):''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div><div class="h2h" data-opp="${esc(last.H.id==id?last.A.id:last.H.id)}"></div>`:'<div class="sub">No result yet</div>'}</div>
-    <div class="card"><h3>Next fixture${next&&next.comp?' · '+esc(next.comp):''}</h3>${next?matchHTML(next,false)+`<div class="sub">${when(next.date)}${next.venue?' · '+esc(next.venue):''}</div><div class="sub" id="cd"></div><div class="h2h" data-opp="${esc(next.H.id==id?next.A.id:next.H.id)}"></div>`:'<div class="sub">No fixture found</div>'}</div>
+    <div class="card"><h3>Last result${last&&last.comp?' · '+esc(last.comp):''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div><div class="odds" data-ev="${esc(last.evId)}" data-home="${last.H.id==id?1:0}" data-pre="1"></div><div class="h2h" data-opp="${esc(last.H.id==id?last.A.id:last.H.id)}"></div>`:'<div class="sub">No result yet</div>'}</div>
+    <div class="card"><h3>Next fixture${next&&next.comp?' · '+esc(next.comp):''}</h3>${next?matchHTML(next,false)+`<div class="sub">${when(next.date)}${next.venue?' · '+esc(next.venue):''}</div><div class="sub" id="cd"></div><div class="odds" data-ev="${esc(next.evId)}" data-home="${next.H.id==id?1:0}" data-pre="0"></div><div class="h2h" data-opp="${esc(next.H.id==id?next.A.id:next.H.id)}"></div>`:'<div class="sub">No fixture found</div>'}</div>
   </div>
   <div class="card full"><h3>Table around ${esc(me.short)}</h3><table>${head}<tbody>${mini.map(row).join('')}</tbody></table>
     <details style="margin-top:10px"><summary>Full table</summary><table>${head}<tbody>${table.map(row).join('')}</tbody></table></details></div>`;
   if(next)tick(next.date);
+  document.querySelectorAll('.odds[data-ev]').forEach(showOdds);
   document.querySelectorAll('.h2h[data-opp]').forEach(el=>showH2H(el,id));
   injuries(id,me);
   lastSeason(id,me);
   news(id,me);
+}
+
+const FR=[[1,10],[1,8],[1,6],[1,5],[2,9],[1,4],[2,7],[3,10],[1,3],[4,11],[2,5],[4,9],[1,2],[8,15],[4,7],[8,13],[4,6],[8,11],[4,5],[5,6],[10,11],[1,1],[11,10],[6,5],[5,4],[11,8],[6,4],[13,8],[7,4],[15,8],[2,1],[9,4],[5,2],[11,4],[3,1],[10,3],[7,2],[4,1],[9,2],[5,1],[11,2],[6,1],[13,2],[7,1],[15,2],[8,1],[9,1],[10,1],[11,1],[12,1],[14,1],[16,1],[18,1],[20,1],[25,1],[33,1],[40,1],[50,1],[66,1],[100,1]];
+const ml=v=>{if(v==null)return null;if(typeof v==='object')return ml(v.moneyLine??v.american??v.odds??v.value);const t=String(v).trim().toUpperCase();if(t==='EVEN'||t==='EV')return 100;const n=parseFloat(t);return isFinite(n)&&n!==0?n:null};
+const dec=a=>a>0?1+a/100:1+100/Math.abs(a);
+const frac=d=>{let b=FR[0],e=1e9;for(const f of FR){const x=Math.abs(1+f[0]/f[1]-d);if(x<e){e=x;b=f}}return b[0]===b[1]?'Evens':b[0]+'/'+b[1]};
+async function showOdds(el){
+  try{
+    const d=await j(`${API}/site/v2/sports/soccer/eng.1/summary?event=${encodeURIComponent(el.dataset.ev)}`);
+    const o=[...(d.pickcenter||[]),...(d.odds||[])].find(x=>x&&(x.homeTeamOdds||x.moneyline));
+    if(!o){el.innerHTML='<div class="sub">Odds not available</div>';return}
+    let h,a,dr;
+    if(o.homeTeamOdds){h=ml(o.homeTeamOdds.moneyLine??o.homeTeamOdds.current??o.homeTeamOdds.open);a=ml(o.awayTeamOdds&&(o.awayTeamOdds.moneyLine??o.awayTeamOdds.current??o.awayTeamOdds.open));dr=ml(o.drawOdds&&(o.drawOdds.moneyLine??o.drawOdds));}
+    if((h==null||a==null)&&o.moneyline){const m=o.moneyline,p=x=>x&&ml((x.close||x.open||x).odds);h=p(m.home);a=p(m.away);dr=p(m.draw)}
+    if(h==null||a==null){el.innerHTML='<div class="sub">Odds not available</div>';return}
+    const home=el.dataset.home==='1',w=home?h:a,l=home?a:h;
+    const cell=(lab,v)=>v==null?'':`<div><small>${lab}</small><b>${frac(dec(v))}</b><small>${Math.round(100/dec(v))}%</small></div>`;
+    const prov=(o.provider&&o.provider.name)||'';
+    el.innerHTML=`<div class="sub">${el.dataset.pre==='1'?'Pre-match odds':'Odds'}${prov?' · '+esc(prov):''}</div><div class="oo">${cell('Win',w)}${cell('Draw',dr)}${cell('Lose',l)}</div>`;
+  }catch(e){el.innerHTML='<div class="sub">Odds not available</div>'}
 }
 
 const schedCache={};
