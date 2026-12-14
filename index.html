@@ -97,6 +97,11 @@ tr.rel:not(.me) td{background:color-mix(in srgb,var(--loss) 7%,transparent)}
 .pos2>div+div{border-left:1px solid var(--line);padding-left:12px}
 .chg{font-size:14px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--mute)}
 .frow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}.frow h3{margin:0}.frow .form{margin:0}
+.tapcard{cursor:pointer}.tapcard:active{transform:scale(.99)}
+.th{display:flex;justify-content:space-between;gap:8px}.go{color:var(--hot);font-weight:700}
+.tl{display:grid;gap:6px;font-size:14px}.tl div{display:grid;grid-template-columns:1fr 44px 1fr;gap:6px;align-items:center}
+.tl b{text-align:center;font-size:12px;color:var(--mute)}.tl .h span:first-child{text-align:right}
+.sheet .bar small{font-size:12px;opacity:.8}
 .msg{padding:24px;text-align:center;color:var(--mute)}
 .foot{font-size:13px;color:var(--mute);margin-top:16px;text-align:center}
 button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
@@ -174,14 +179,16 @@ async function show(id){
     <div class="card lp"><div class="pos2"><div><h3>Position now</h3><div class="big">${ord(me.rank)}</div><div class="sub">${esc(me.pts)} pts · ${esc(me.p)} played · GD ${esc(me.gd)}</div></div><div id="lastsz"></div></div>
       <div id="lastchg"></div>
       <div class="frow"><h3>Form</h3><div class="form">${form.map(f=>`<span class="${f.res}">${f.res}</span>`).join('')||'<span class="sub">–</span>'}</div></div></div>
-    <div class="card"><h3>Next fixture${next&&next.comp?' · '+esc(next.comp):''}</h3>${next?matchHTML(next,false)+`<div class="sub">${when(next.date)}${next.venue?' · '+esc(next.venue):''}</div><div class="sub" id="cd"></div><div class="odds" data-ev="${esc(next.evId)}" data-home="${next.H.id==id?1:0}" data-pre="0"></div><div class="h2h" data-opp="${esc(next.H.id==id?next.A.id:next.H.id)}"></div>`:'<div class="sub">No fixture found</div>'}</div>
-    <div class="card"><h3>Last result${last&&last.comp?' · '+esc(last.comp):''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div><div class="odds" data-ev="${esc(last.evId)}" data-home="${last.H.id==id?1:0}" data-pre="1"></div><div class="h2h" data-opp="${esc(last.H.id==id?last.A.id:last.H.id)}"></div>`:'<div class="sub">No result yet</div>'}</div>
+    <div class="card${next&&table.some(t=>t.id==(next.H.id==id?next.A.id:next.H.id))?' tapcard':''}" id="nextcard"><h3 class="th"><span>Next fixture${next&&next.comp?' · '+esc(next.comp):''}</span>${next&&table.some(t=>t.id==(next.H.id==id?next.A.id:next.H.id))?'<span class="go">Compare ›</span>':''}</h3>${next?matchHTML(next,false)+`<div class="sub">${when(next.date)}${next.venue?' · '+esc(next.venue):''}</div><div class="sub" id="cd"></div><div class="odds" data-ev="${esc(next.evId)}" data-home="${next.H.id==id?1:0}" data-pre="0"></div><div class="h2h" data-opp="${esc(next.H.id==id?next.A.id:next.H.id)}"></div>`:'<div class="sub">No fixture found</div>'}</div>
+    <div class="card${last?' tapcard':''}" id="lastcard"><h3 class="th"><span>Last result${last&&last.comp?' · '+esc(last.comp):''}</span>${last?'<span class="go">Match stats ›</span>':''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div><div class="odds" data-ev="${esc(last.evId)}" data-home="${last.H.id==id?1:0}" data-pre="1"></div><div class="h2h" data-opp="${esc(last.H.id==id?last.A.id:last.H.id)}"></div>`:'<div class="sub">No result yet</div>'}</div>
   </div>
   <div class="card full"><h3>League table · tap a team to compare</h3><table>${head}<tbody id="tb">${mini.map(row).join('')}</tbody></table>
     <div class="sub" style="margin-top:8px"><span style="color:var(--loss)">━</span> Relegation line · bottom 3 go down</div><button id="tt" style="margin-top:10px" aria-expanded="false">Show full table</button></div>`;
   {let full=false;const miniH=mini.map(row).join(''),fullH=table.map(row).join('');
    $('#tt').addEventListener('click',e=>{full=!full;$('#tb').innerHTML=full?fullH:miniH;e.target.textContent=full?'Show less':'Show full table';e.target.setAttribute('aria-expanded',full)})}
   if(next)tick(next.date);
+  if(next){const opp=next.H.id==id?next.A.id:next.H.id;$('#nextcard').addEventListener('click',()=>{if(table.some(t=>t.id==opp))compare(id,opp)})}
+  if(last)$('#lastcard').addEventListener('click',()=>matchSheet(last,id));
   $('#tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&tr.dataset.id!=id)compare(id,tr.dataset.id)});
   document.querySelectorAll('.odds[data-ev]').forEach(showOdds);
   document.querySelectorAll('.h2h[data-opp]').forEach(el=>showH2H(el,id));
@@ -268,15 +275,62 @@ function crow(label,a,b,better){ // better: 1 higher, 0 lower, null none
 const fbox=r=>`<div class="form">${r.map(x=>`<span class="${x}" style="width:24px;height:24px;font-size:12px;border-radius:6px">${x}</span>`).join('')||'<span class="sub">–</span>'}</div>`;
 const md=x=>x?`${x.f}–${x.g} ${x.home?'v':'at'} ${esc(x.opp)}`:'–';
 
-async function compare(aId,bId){
-  const A=table.find(t=>t.id==aId),B=table.find(t=>t.id==bId);if(!A||!B)return;
+function openSheet(head){
   let sh=$('#cmp');if(!sh){sh=document.createElement('div');sh.id='cmp';sh.className='sheet';sh.setAttribute('role','dialog');document.body.appendChild(sh)}
-  const tm=t=>`<div>${t.logo?`<img src="${esc(t.logo)}" alt="">`:''}<b>${esc(t.short)}</b><small>${ord(t.rank)} · ${esc(t.pts)} pts</small></div>`;
-  sh.innerHTML=`<div class="bar"><div class="wrap">${tm(A)}<div style="font-weight:800">v</div>${tm(B)}</div><button class="x" id="cx" aria-label="Close">Close</button></div><main><div class="wrap" id="cbody"><div class="card msg">Comparing…</div></div></main>`;
+  sh.innerHTML=`<div class="bar"><div class="wrap">${head}</div><button class="x" id="cx" aria-label="Close">Close</button></div><main><div class="wrap" id="cbody"><div class="card msg">Loading…</div></div></main>`;
   sh.hidden=false;document.body.style.overflow='hidden';sh.scrollTop=0;
   const close=()=>{sh.hidden=true;document.body.style.overflow=''};
   $('#cx').addEventListener('click',close);
   document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k)}});
+  return sh;
+}
+const MSTAT={possessionPct:['Possession %',1],totalShots:['Shots',1],shotsOnTarget:['Shots on target',1],wonCorners:['Corners',1],saves:['Saves',null],
+  totalPasses:['Passes',1],accuratePasses:['Accurate passes',1],passPct:['Pass accuracy',1],totalCrosses:['Crosses',null],accurateCrosses:['Accurate crosses',1],
+  totalTackles:['Tackles',null],effectiveTackles:['Tackles won',1],interceptions:['Interceptions',null],effectiveClearance:['Clearances',null],totalLongBalls:['Long balls',null],
+  foulsCommitted:['Fouls',0],offsides:['Offsides',0],yellowCards:['Yellow cards',0],redCards:['Red cards',0],blockedShots:['Blocked shots',null],penaltyKickGoals:['Penalty goals',null]};
+async function matchSheet(m,id){
+  const tm=t=>`<div>${t.logo?`<img src="${esc(t.logo)}" alt="">`:''}<b>${esc(t.name)}</b></div>`;
+  const sh=openSheet(`${tm(m.H)}<div><div class="score" style="color:#fff">${esc(m.H.score)} – ${esc(m.A.score)}</div><small>${esc(m.comp||'')} · FT</small></div>${tm(m.A)}`);
+  let d;try{d=await j(`${API}/site/v2/sports/soccer/eng.1/summary?event=${encodeURIComponent(m.evId)}`)}catch(e){$('#cbody').innerHTML=`<div class="card msg">Could not load match stats.<br><small>${esc(e.message)}</small></div>`;return}
+  const bt=(d.boxscore&&d.boxscore.teams)||[];
+  const tH=bt.find(t=>t.team&&t.team.id==m.H.id),tA=bt.find(t=>t.team&&t.team.id==m.A.id);
+  const map=t=>{const o={};for(const s of (t&&t.statistics)||[])o[s.name]={v:s.displayValue??s.value,label:s.label};return o};
+  const sH=map(tH),sA=map(tA);
+  const ev=(d.keyEvents||d.commentary||[]).filter(e=>e&&e.type&&e.clock);
+  const who=e=>((e.participants||[]).map(p=>p.athlete&&p.athlete.displayName).filter(Boolean)[0])||'';
+  const goals=side=>ev.filter(e=>/goal/i.test(e.type.text||'')&&!/disallowed/i.test(e.type.text||'')&&e.team&&e.team.id==side.id).map(e=>`${esc(who(e))} ${esc(e.clock.displayValue)}${/own/i.test(e.type.text)?' (og)':/pen/i.test(e.type.text)?' (pen)':''}`);
+  const gH=goals(m.H),gA=goals(m.A);
+  let h='';
+  if(gH.length||gA.length)h+=`<div class="card"><h3>Goals</h3><div class="two mini-l"><div style="display:grid;gap:4px">${gH.map(g=>`<span>⚽ ${g}</span>`).join('')||'<span class="sub">–</span>'}</div><div style="display:grid;gap:4px;text-align:right">${gA.map(g=>`<span>${g} ⚽</span>`).join('')||'<span class="sub">–</span>'}</div></div></div>`;
+  const keys=[...new Set([...Object.keys(MSTAT).filter(k=>sH[k]||sA[k]),...Object.keys(sH).filter(k=>!MSTAT[k]&&sA[k])])];
+  const myHome=m.H.id==id;
+  h+=`<div class="card"><h3>Match stats · <span class="${myHome?'ca':'cb'}">${esc(m.H.name)}</span> v <span class="${myHome?'cb':'ca'}">${esc(m.A.name)}</span></h3>`+(keys.length?keys.map(k=>{
+    const lab=(MSTAT[k]&&MSTAT[k][0])||(sH[k]&&sH[k].label)||k,better=MSTAT[k]?MSTAT[k][1]:null;
+    let row=crow(lab,(sH[k]||{}).v??'–',(sA[k]||{}).v??'–',better);
+    if(!myHome)row=row.replace(/ best ca/g,' best XX').replace(/ best cb/g,' best ca').replace(/ best XX/g,' best cb').replace('background:var(--hot)','background:TMPB').replace('background:#2b7bd9','background:var(--hot)').replace('background:TMPB','background:#2b7bd9');
+    if(k==='possessionPct')row=row.replace('<div class="cr">','<div class="cr pos">');
+    return row}).join(''):'<div class="sub">Stats not available for this game.</div>')+'</div>';
+  const tl=ev.filter(e=>/goal|card|substitution|penalty/i.test(e.type.text||''));
+  if(tl.length){
+    const icon=t=>/red/i.test(t)?'🟥':/yellow/i.test(t)?'🟨':/sub/i.test(t)?'🔁':/goal|pen/i.test(t)?'⚽':'•';
+    h+=`<div class="card"><h3>Timeline</h3><div class="tl">${tl.map(e=>{const home=e.team&&e.team.id==m.H.id;const txt=`${icon(e.type.text)} ${esc(who(e)||e.type.text)}`;
+      return `<div class="${home?'h':'a'}"><span>${home?txt:''}</span><b>${esc(e.clock.displayValue)}</b><span>${home?'':txt}</span></div>`}).join('')}</div></div>`;
+  }
+  const ro=d.rosters||[];
+  if(ro.length){
+    const lu=t=>{const r=ro.find(x=>x.team&&x.team.id==t.id);if(!r)return'<span class="sub">–</span>';const st=(r.roster||[]).filter(p=>p.starter);
+      return `${r.formation?`<div class="sub">${esc(r.formation)}</div>`:''}<div class="mini-l">${st.map(p=>`<div><span>${esc(p.jersey||'')} ${esc(p.athlete&&p.athlete.displayName)}</span><span class="sub">${esc(p.position&&p.position.abbreviation||'')}</span></div>`).join('')}</div>`};
+    h+=`<div class="card"><h3>Starting line-ups</h3><div class="two"><div>${lu(m.H)}</div><div>${lu(m.A)}</div></div></div>`;
+  }
+  const gi=d.gameInfo||{},ven=(gi.venue&&gi.venue.fullName)||m.venue,att=gi.attendance,ref=((gi.officials||[])[0]||{}).displayName||((gi.officials||[])[0]||{}).fullName;
+  h+=`<div class="card"><h3>Match info</h3><div class="mini-l"><div><span class="sub">Date</span><span>${when(m.date)}</span></div>${ven?`<div><span class="sub">Ground</span><span>${esc(ven)}</span></div>`:''}${att?`<div><span class="sub">Attendance</span><span>${Number(att).toLocaleString('en-GB')}</span></div>`:''}${ref?`<div><span class="sub">Referee</span><span>${esc(ref)}</span></div>`:''}</div></div>`;
+  $('#cbody').innerHTML=h;
+}
+
+async function compare(aId,bId){
+  const A=table.find(t=>t.id==aId),B=table.find(t=>t.id==bId);if(!A||!B)return;
+  const tm=t=>`<div>${t.logo?`<img src="${esc(t.logo)}" alt="">`:''}<b>${esc(t.short)}</b><small>${ord(t.rank)} · ${esc(t.pts)} pts</small></div>`;
+  const sh=openSheet(`${tm(A)}<div style="font-weight:800">v</div>${tm(B)}`);
   const now=new Date(),cs=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;
   const [msA,msB,meet,injA,injB,lastFin]=await Promise.all([teamSeason(aId),teamSeason(bId),allMeetings(aId,bId).catch(()=>[]),teamInjuries(A),teamInjuries(B),j(`${STAND}?season=${cs-1}`).catch(()=>null)]);
   const sa=teamStats(msA,aId),sb=teamStats(msB,bId);
