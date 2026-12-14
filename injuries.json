@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T19:33+00:00",
+ "updated": "2026-12-14T21:20+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -709,6 +709,22 @@
     "news": "Ankle injury - Unknown return date",
     "chance": 0,
     "added": "2026-09-11T18:00:09.154412Z"
+   },
+   {
+    "name": "Jan Paul van Hecke",
+    "short": "Van Hecke",
+    "status": "Doubtful",
+    "news": "Illness - 75% chance of playing",
+    "chance": 75,
+    "added": "2026-12-14T20:30:05.420710Z"
+   },
+   {
+    "name": "Sandro Tonali",
+    "short": "Tonali",
+    "status": "Doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75,
+    "added": "2026-12-14T20:30:05.733564Z"
    }
   ],
   "Sunderland": [
