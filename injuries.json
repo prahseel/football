@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T21:20+00:00",
+ "updated": "2026-12-14T23:32+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -423,6 +423,14 @@
     "added": "2026-12-03T16:30:05.584185Z"
    },
    {
+    "name": "Oli McBurnie",
+    "short": "McBurnie",
+    "status": "Doubtful",
+    "news": "Thigh injury - 75% chance of playing",
+    "chance": 75,
+    "added": "2026-12-14T21:30:06.231567Z"
+   },
+   {
     "name": "Darko Gyabi",
     "short": "Gyabi",
     "status": "Doubtful",
@@ -717,6 +725,14 @@
     "news": "Illness - 75% chance of playing",
     "chance": 75,
     "added": "2026-12-14T20:30:05.420710Z"
+   },
+   {
+    "name": "Tosin Adarabioyo",
+    "short": "Tosin",
+    "status": "Doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75,
+    "added": "2026-12-14T21:30:06.083509Z"
    },
    {
     "name": "Sandro Tonali",
