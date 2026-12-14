@@ -102,6 +102,12 @@ tr.rel:not(.me) td{background:color-mix(in srgb,var(--loss) 7%,transparent)}
 .tl{display:grid;gap:6px;font-size:14px}.tl div{display:grid;grid-template-columns:1fr 44px 1fr;gap:6px;align-items:center}
 .tl b{text-align:center;font-size:12px;color:var(--mute)}.tl .h span:first-child{text-align:right}
 .sheet .bar small{font-size:12px;opacity:.8}
+.live{border:2px solid var(--hot)}.live.pre{border-color:var(--line)}
+.livedot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--hot);margin-right:6px;vertical-align:middle;animation:pulse 1.2s infinite}
+.sheet .bar .livedot{background:#fff}
+@keyframes pulse{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.livedot{animation:none}}
+.lg{font-size:14px;margin:4px 0 6px}
 .msg{padding:24px;text-align:center;color:var(--mute)}
 .foot{font-size:13px;color:var(--mute);margin-top:16px;text-align:center}
 button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
@@ -196,7 +202,7 @@ async function show(id){
   const head='<thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead>';
   $('#out').innerHTML=`
   <div class="grid">
-    ${live?`<div class="card"><h3>Live now · ${esc(live.detail)}</h3>${matchHTML(live,true)}</div>`:''}
+    <div id="liveslot" class="lp" hidden></div>
     <div class="card lp"><div class="pos2"><div><h3>Position now</h3><div class="big">${ord(me.rank)}</div><div class="sub">${esc(me.pts)} pts · ${esc(me.p)} played · GD ${esc(me.gd)}</div></div><div id="lastsz"></div></div>
       <div id="lastchg"></div>
       <div class="frow"><h3>Form</h3><div class="form">${form.map(f=>`<span class="${f.res}">${f.res}</span>`).join('')||'<span class="sub">–</span>'}</div></div></div>
@@ -210,6 +216,7 @@ async function show(id){
   if(next)tick(next.date);
   if(next){const opp=next.H.id==id?next.A.id:next.H.id;$('#nextcard').addEventListener('click',()=>{if(table.some(t=>t.id==opp))compare(id,opp)})}
   if(last)$('#lastcard').addEventListener('click',()=>matchSheet(last,id));
+  startLive(id,live||next);
   $('#tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&tr.dataset.id!=id)compare(id,tr.dataset.id)});
   $('#out').querySelectorAll('.odds[data-ev]').forEach(showOdds);
   $('#out').querySelectorAll('.h2h[data-opp]').forEach(el=>showH2H(el,id));
@@ -296,6 +303,38 @@ function crow(label,a,b,better){ // better: 1 higher, 0 lower, null none
 const fbox=r=>`<div class="form">${r.map(x=>`<span class="${x}" style="width:24px;height:24px;font-size:12px;border-radius:6px">${x}</span>`).join('')||'<span class="sub">–</span>'}</div>`;
 const md=x=>x?`${x.f}–${x.g} ${x.home?'v':'at'} ${esc(x.opp)}`:'–';
 
+// ---- live match ----
+let liveTimer;
+function inWindow(m){if(!m)return false;if(m.state==='in')return true;const k=new Date(m.date).getTime(),n=Date.now();return n>k-15*MIN&&n<k+150*MIN}
+function startLive(id,m){
+  clearTimeout(liveTimer);if(!m)return;
+  if(!inWindow(m)){const wait=new Date(m.date).getTime()-15*MIN-Date.now();if(wait>0&&wait<DAY)liveTimer=setTimeout(()=>startLive(id,m),wait);return}
+  pollLive(id,m);
+}
+async function pollLive(id,m){
+  const day=ymd(new Date(m.date));let ev;
+  try{const d=await j(`${API}/site/v2/sports/soccer/eng.1/scoreboard?dates=${day}`,20*1000);ev=(d.events||[]).find(e=>e.id==m.evId)}catch(e){}
+  if(!ev){liveTimer=setTimeout(()=>pollLive(id,m),60000);return}
+  const L=parse(ev,id),c=ev.competitions[0],slot=$('#liveslot');if(!slot)return;
+  const det=(c.details||[]).filter(x=>x&&x.clock);
+  const nm=x=>((x.athletesInvolved||[])[0]||{}).displayName||'';
+  const ev2=side=>det.filter(x=>x.team&&x.team.id==side.id&&(x.scoringPlay||x.redCard)).map(x=>`${x.redCard?'🟥':'⚽'} ${esc(nm(x))} ${esc(x.clock.displayValue)}${x.ownGoal?' (og)':x.penaltyKick?' (pen)':''}`);
+  const gH=ev2(L.H),gA=ev2(L.A);
+  {const nc=$('#nextcard');if(nc&&L.state!=='pre'&&nc.querySelector(`.odds[data-ev="${CSS.escape(String(L.evId))}"]`))nc.hidden=true}
+  if(L.state==='pre'){slot.hidden=false;slot.innerHTML=`<div class="card live pre"><h3 class="th"><span>Kick-off soon · ${esc(L.detail)}</span></h3>${matchHTML(L,false)}</div>`}
+  else{
+    slot.hidden=false;
+    slot.innerHTML=`<div class="card live tapcard" id="livecard"><h3 class="th"><span>${L.state==='in'?'<span class="livedot"></span>LIVE · ':'Full time · '}${esc(L.detail)}</span><span class="go">Live stats ›</span></h3>${matchHTML(L,true)}
+      ${gH.length||gA.length?`<div class="two mini-l lg"><div>${gH.join('<br>')}</div><div style="text-align:right">${gA.join('<br>')}</div></div>`:''}
+      <div class="sub">Updates every 30 seconds</div></div>`;
+    $('#livecard').addEventListener('click',()=>matchSheet(L,id));
+  }
+  if(L.done){ // game over: reload everything once, then stop
+    setTimeout(()=>{freshSince=Date.now();show(id)},90*1000);return;
+  }
+  liveTimer=setTimeout(()=>pollLive(id,m),30000);
+}
+
 function openSheet(head){
   let sh=$('#cmp');if(!sh){sh=document.createElement('div');sh.id='cmp';sh.className='sheet';sh.setAttribute('role','dialog');document.body.appendChild(sh)}
   sh.innerHTML=`<div class="bar"><div class="wrap">${head}</div><button class="x" id="cx" aria-label="Close">Close</button></div><main><div class="wrap" id="cbody"><div class="card msg">Loading…</div></div></main>`;
@@ -309,10 +348,21 @@ const MSTAT={possessionPct:['Possession %',1],totalShots:['Shots',1],shotsOnTarg
   totalPasses:['Passes',1],accuratePasses:['Accurate passes',1],passPct:['Pass accuracy',1],totalCrosses:['Crosses',null],accurateCrosses:['Accurate crosses',1],
   totalTackles:['Tackles',null],effectiveTackles:['Tackles won',1],interceptions:['Interceptions',null],effectiveClearance:['Clearances',null],totalLongBalls:['Long balls',null],
   foulsCommitted:['Fouls',0],offsides:['Offsides',0],yellowCards:['Yellow cards',0],redCards:['Red cards',0],blockedShots:['Blocked shots',null],penaltyKickGoals:['Penalty goals',null]};
-async function matchSheet(m,id){
+let sheetTimer;
+async function matchSheet(m,id,again){
+  const isLive=m.state==='in';
   const tm=t=>`<div>${t.logo?`<img src="${esc(t.logo)}" alt="">`:''}<b>${esc(t.name)}</b></div>`;
-  const sh=openSheet(`${tm(m.H)}<div><div class="score" style="color:#fff">${esc(m.H.score)} – ${esc(m.A.score)}</div><small>${esc(m.comp||'')} · FT</small></div>${tm(m.A)}`);
-  let d;try{d=await j(`${API}/site/v2/sports/soccer/eng.1/summary?event=${encodeURIComponent(m.evId)}`,Date.now()-new Date(m.date)>DAY?30*DAY:10*MIN)}catch(e){$('#cbody').innerHTML=`<div class="card msg">Could not load match stats.<br><small>${esc(e.message)}</small></div>`;return}
+  const stLine=()=>isLive?`<span class="livedot"></span>LIVE · ${esc(m.detail)}`:`${esc(m.comp||'')} · FT`;
+  let sh=$('#cmp');
+  if(!again){sh=openSheet(`${tm(m.H)}<div><div class="score" style="color:#fff" id="shscore">${esc(m.H.score)} – ${esc(m.A.score)}</div><small id="shstat">${stLine()}</small></div>${tm(m.A)}`);sh.dataset.ev=m.evId}
+  clearTimeout(sheetTimer);
+  let d;try{d=await j(`${API}/site/v2/sports/soccer/eng.1/summary?event=${encodeURIComponent(m.evId)}`,isLive?20*1000:Date.now()-new Date(m.date)>DAY?30*DAY:10*MIN)}catch(e){if(again)return;$('#cbody').innerHTML=`<div class="card msg">Could not load match stats.<br><small>${esc(e.message)}</small></div>`;return}
+  {const hc=d.header&&d.header.competitions&&d.header.competitions[0];
+   if(hc){const st=(hc.status||{}).type||{};for(const c of hc.competitors||[]){const x=c.homeAway==='home'?m.H:m.A;if(c.score!=null)x.score=sc(c.score)}
+     m.state=st.state||m.state;m.detail=st.shortDetail||m.detail;m.done=!!st.completed}
+   const ss=$('#shscore'),sl=$('#shstat');if(ss)ss.textContent=`${m.H.score} – ${m.A.score}`;
+   if(sl)sl.innerHTML=m.state==='in'?`<span class="livedot"></span>LIVE · ${esc(m.detail)}`:`${esc(m.comp||'')} · ${m.done?'FT':esc(m.detail)}`;
+   if(m.state==='in')sheetTimer=setTimeout(()=>{if(!sh.hidden&&sh.dataset.ev==m.evId)matchSheet(m,id,true)},30000);}
   const bt=(d.boxscore&&d.boxscore.teams)||[];
   const tH=bt.find(t=>t.team&&t.team.id==m.H.id),tA=bt.find(t=>t.team&&t.team.id==m.A.id);
   const map=t=>{const o={};for(const s of (t&&t.statistics)||[])o[s.name]={v:s.displayValue??s.value,label:s.label};return o};
@@ -528,7 +578,7 @@ async function news(id,me){
 }
 let timer;
 function tick(d){clearInterval(timer);const f=()=>{const el=$('#cd');if(!el)return;let s=Math.max(0,(new Date(d)-Date.now())/1e3);
-  const dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);el.textContent=`Kick-off in ${dd}d ${h}h ${m}m`};f();timer=setInterval(f,30000)}
+  const dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);el.textContent=s<=0?'Kicked off':`Kick-off in ${dd}d ${h}h ${m}m`};f();timer=setInterval(f,30000)}
 
 async function start(){
   try{await loadTable();await show(store.get()||'')}
