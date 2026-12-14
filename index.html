@@ -10,20 +10,20 @@
 :root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#14101c);--panel:light-dark(#fff,#1f1a2b);--ink:light-dark(#15111c,#f2eff7);--mute:light-dark(#6b6475,#a59fb2);--line:light-dark(#e3dfe8,#2e2740);--acc:#3d195b;--hot:#e90052;--win:#1a9e5a;--draw:#8a8496;--loss:#d63a3a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
-header{background:var(--acc);color:#fff;padding:20px 16px 72px}
+header{background:var(--acc);color:#fff;padding:14px 12px 64px}
 .wrap{max-width:760px;margin:0 auto}
 .top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
 h1{font-size:15px;font-weight:600;margin:0;opacity:.8}
 select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:0;min-height:44px;max-width:100%}
-.hero{display:flex;gap:16px;align-items:center;margin-top:20px}
-.hero img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:16px;padding:8px}
+.hero{display:flex;gap:12px;align-items:center;margin-top:12px}
+.hero img{width:60px;height:60px;object-fit:contain;background:#fff;border-radius:16px;padding:8px}
 .hero h2{font-size:clamp(28px,7vw,44px);line-height:1.05;margin:0;font-weight:800}
 .hero p{margin:4px 0 0;opacity:.85}
-main{padding:0 16px 40px;margin-top:-52px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
-.card{background:var(--panel);border-radius:16px;padding:16px;border:1px solid var(--line)}
+main{padding:0 10px 32px;margin-top:-52px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.card{background:var(--panel);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
 .card h3{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:600}
-.big{font-size:44px;font-weight:800;line-height:1}
+.big{font-size:38px;font-weight:800;line-height:1.05}
 .sub{color:var(--mute);font-size:14px}
 .match{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin:8px 0}
 .match img{width:36px;height:36px;object-fit:contain;display:block;margin:0 auto 4px}
@@ -37,7 +37,7 @@ td,th{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}
 td:nth-child(2),th:nth-child(2){text-align:left}
 th{font-size:12px;color:var(--mute);font-weight:600}
 tr.me td{background:color-mix(in srgb,var(--hot) 14%,transparent);font-weight:800}
-.full{margin-top:12px}
+.full{margin-top:10px}
 .news{display:grid;grid-template-columns:96px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
 .news:first-of-type{border-top:0}
 .news img{width:96px;height:64px;object-fit:cover;border-radius:8px}
@@ -92,6 +92,11 @@ tr.rel:not(.me) td{background:color-mix(in srgb,var(--loss) 7%,transparent)}
 .news:not(.unread) b{font-weight:600;color:var(--mute)}
 .lsrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .mid{font-size:28px;font-weight:800;line-height:1.1}
+.lp{grid-column:1/-1}
+.pos2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.pos2>div+div{border-left:1px solid var(--line);padding-left:12px}
+.chg{font-size:14px;margin-top:8px;padding-top:8px;border-top:1px solid var(--line);color:var(--mute)}
+.frow{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px;flex-wrap:wrap}.frow h3{margin:0}.frow .form{margin:0}
 .msg{padding:24px;text-align:center;color:var(--mute)}
 .foot{font-size:13px;color:var(--mute);margin-top:16px;text-align:center}
 button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
@@ -166,9 +171,9 @@ async function show(id){
   $('#out').innerHTML=`
   <div class="grid">
     ${live?`<div class="card"><h3>Live now · ${esc(live.detail)}</h3>${matchHTML(live,true)}</div>`:''}
-    <div class="card"><h3>League position</h3><div class="big">${ord(me.rank)}</div><div class="sub">${esc(me.pts)} pts · ${esc(me.p)} played · GD ${esc(me.gd)}</div>
-      <div id="lastsz"></div>
-      <h3 style="margin-top:14px">Form (last 5)</h3><div class="form">${form.map(f=>`<span class="${f.res}">${f.res}</span>`).join('')||'<span class="sub">–</span>'}</div></div>
+    <div class="card lp"><div class="pos2"><div><h3>Position now</h3><div class="big">${ord(me.rank)}</div><div class="sub">${esc(me.pts)} pts · ${esc(me.p)} played · GD ${esc(me.gd)}</div></div><div id="lastsz"></div></div>
+      <div id="lastchg"></div>
+      <div class="frow"><h3>Form</h3><div class="form">${form.map(f=>`<span class="${f.res}">${f.res}</span>`).join('')||'<span class="sub">–</span>'}</div></div></div>
     <div class="card"><h3>Next fixture${next&&next.comp?' · '+esc(next.comp):''}</h3>${next?matchHTML(next,false)+`<div class="sub">${when(next.date)}${next.venue?' · '+esc(next.venue):''}</div><div class="sub" id="cd"></div><div class="odds" data-ev="${esc(next.evId)}" data-home="${next.H.id==id?1:0}" data-pre="0"></div><div class="h2h" data-opp="${esc(next.H.id==id?next.A.id:next.H.id)}"></div>`:'<div class="sub">No fixture found</div>'}</div>
     <div class="card"><h3>Last result${last&&last.comp?' · '+esc(last.comp):''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div><div class="odds" data-ev="${esc(last.evId)}" data-home="${last.H.id==id?1:0}" data-pre="1"></div><div class="h2h" data-opp="${esc(last.H.id==id?last.A.id:last.H.id)}"></div>`:'<div class="sub">No result yet</div>'}</div>
   </div>
@@ -374,7 +379,7 @@ async function injuries(id,me){
 
 const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
 async function lastSeason(id,me){
-  const box=$('#lastsz');if(!box)return;const H='<h3 style="margin-top:14px">This time last season</h3>';box.innerHTML=H+'<div class="sub">Working it out…</div>';
+  const box=$('#lastsz'),chg=$('#lastchg');if(!box)return;const H='<h3>This time last season</h3>';box.innerHTML=H+'<div class="sub">Working it out…</div>';
   try{
     const now=new Date(),startYr=(now.getMonth()>=6?now.getFullYear():now.getFullYear()-1)-1;
     const from=new Date(startYr,6,1),to=new Date(now.getFullYear()-1,now.getMonth(),now.getDate());
@@ -405,15 +410,13 @@ async function lastSeason(id,me){
     const rows=Object.values(t).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.name.localeCompare(b.name));
     const pos=rows.findIndex(r=>r.id==id);
     let finTxt='';
-    {const e=finEntries.find(e=>e.team.id==id);if(e)finTxt=`Finished last season ${ord(stat(e,'rank'))} with ${esc(stat(e,'points'))} pts.`}
+    {const e=finEntries.find(e=>e.team.id==id);if(e)finTxt=`finished ${ord(stat(e,'rank'))} with ${esc(stat(e,'points'))} pts`}
     if(pos<0){box.innerHTML=H+`<div class="sub">Not in the Premier League on this date last season.</div>`;return}
     const r=rows[pos],dPts=(+me.pts)-r.pts,dPos=(pos+1)-me.rank;
     const diff=v=>v===0?'same place':`${v>0?'up':'down'} ${Math.abs(v)} place${Math.abs(v)===1?'':'s'}`;
     const col=dPts>0?'var(--win)':dPts<0?'var(--loss)':'inherit';
-    box.innerHTML=`<h3 style="margin-top:14px">This time last season · ${to.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</h3>
-      <div class="lsrow"><span class="mid">${ord(pos+1)}</span><span class="sub">${r.pts} pts · ${r.p} played · GD ${r.gf-r.ga}</span></div>
-      <div class="sub"><b style="color:${col}">${dPts>0?'+':''}${dPts} pts</b> now · ${diff(dPos)}</div>
-      ${finTxt?`<div class="sub">${finTxt}</div>`:''}`;
+    box.innerHTML=`<h3>Same date last season</h3><div class="big">${ord(pos+1)}</div><div class="sub">${r.pts} pts · ${r.p} played · GD ${r.gf-r.ga}</div>`;
+    chg.innerHTML=`<div class="chg"><b style="color:${col}">${dPts>0?'+':''}${dPts} pts</b> and ${diff(dPos)} vs ${to.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}${finTxt?' · '+finTxt:''}</div>`;
   }catch(e){box.innerHTML=H+`<div class="sub">Could not load last season.<br><small>${esc(e.message)}</small></div>`}
 }
 
