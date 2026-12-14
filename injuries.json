@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14T14:56+00:00",
+ "updated": "2026-12-14T14:57+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -9,46 +9,6 @@
     "news": "Thigh injury - Expected back 27 Dec",
     "chance": 0,
     "added": "2026-10-21T20:30:09.540957Z"
-   },
-   {
-    "name": "Gabriel Martinelli Silva",
-    "short": "Martinelli",
-    "status": "Unavailable",
-    "news": "Has joined Al Hilal permanently",
-    "chance": 0,
-    "added": "2026-09-04T12:34:46.738449Z"
-   },
-   {
-    "name": "Ethan Nwaneri",
-    "short": "Nwaneri",
-    "status": "Unavailable",
-    "news": "Has joined Borussia Dortmund on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:01:07.058827Z"
-   },
-   {
-    "name": "F\u00e1bio Ferreira Vieira",
-    "short": "F\u00e1bio Vieira",
-    "status": "Unavailable",
-    "news": "Has joined Hamburger SV permanently",
-    "chance": 0,
-    "added": "2026-09-02T16:00:28.446370Z"
-   },
-   {
-    "name": "Reiss Nelson",
-    "short": "Nelson",
-    "status": "Unavailable",
-    "news": "has departed the club as a free agent.",
-    "chance": 0,
-    "added": "2026-08-29T00:33:08.556767Z"
-   },
-   {
-    "name": "Gabriel Fernando de Jesus",
-    "short": "G.Jesus",
-    "status": "Unavailable",
-    "news": "Has joined FC Barcelona permanently",
-    "chance": 0,
-    "added": "2026-09-02T16:00:28.475184Z"
    },
    {
     "name": "Mart\u00edn Zubimendi Ib\u00e1\u00f1ez",
@@ -61,68 +21,12 @@
   ],
   "Aston Villa": [
    {
-    "name": "Lucas Digne",
-    "short": "Digne",
-    "status": "Unavailable",
-    "news": "Has joined Paris Saint-Germain permanently",
-    "chance": 0,
-    "added": "2026-08-10T14:03:30.089007Z"
-   },
-   {
-    "name": "Andr\u00e9s Garc\u00eda",
-    "short": "A.Garc\u00eda",
-    "status": "Unavailable",
-    "news": "Has joined Getafe on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-10-21T13:24:48.628998Z"
-   },
-   {
-    "name": "Kosta Nedeljkovic",
-    "short": "Nedeljkovic",
-    "status": "Unavailable",
-    "news": "Has joined Rangers on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-19T13:56:46.385411Z"
-   },
-   {
-    "name": "Leon Bailey",
-    "short": "Bailey",
-    "status": "Unavailable",
-    "news": "Has joined Olympiakos permanently",
-    "chance": 0,
-    "added": "2026-09-04T12:35:14.472260Z"
-   },
-   {
     "name": "Amadou Onana",
     "short": "Onana",
     "status": "Injured",
     "news": "Knee injury - Unknown return date",
     "chance": 0,
     "added": "2026-07-23T12:01:23.352497Z"
-   },
-   {
-    "name": "Samuel Iling-Junior",
-    "short": "Iling Jr",
-    "status": "Unavailable",
-    "news": "Has joined Bolton Wanderers on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-17T13:52:28.532616Z"
-   },
-   {
-    "name": "Ollie Watkins",
-    "short": "Watkins",
-    "status": "Unavailable",
-    "news": "Has joined Al Hilal permanently",
-    "chance": 0,
-    "added": "2026-09-01T13:15:16.698799Z"
-   },
-   {
-    "name": "Luka Lynch",
-    "short": "Lynch",
-    "status": "Unavailable",
-    "news": "Has joined Oxford United on loan until January",
-    "chance": 0,
-    "added": "2026-09-04T12:35:39.820426Z"
    },
    {
     "name": "Victor Lindel\u00f6f",
@@ -143,14 +47,6 @@
   ],
   "Bournemouth": [
    {
-    "name": "Will Dennis",
-    "short": "Dennis",
-    "status": "Unavailable",
-    "news": "Has joined MK Dons permanently",
-    "chance": 0,
-    "added": "2026-08-27T14:53:48.692835Z"
-   },
-   {
     "name": "Juli\u00e1n Araujo Z\u00fa\u00f1iga",
     "short": "J.Araujo",
     "status": "Injured",
@@ -165,14 +61,6 @@
     "news": "Hamstring injury - Unknown return date",
     "chance": 0,
     "added": "2026-10-23T11:30:09.133819Z"
-   },
-   {
-    "name": "Enes \u00dcnal",
-    "short": "Enes \u00dcnal",
-    "status": "Unavailable",
-    "news": "Has joined Getafe permanently",
-    "chance": 0,
-    "added": "2026-08-14T14:14:21.881112Z"
    },
    {
     "name": "Juanlu S\u00e1nchez",
@@ -259,44 +147,12 @@
     "added": "2026-11-29T14:30:05.705898Z"
    },
    {
-    "name": "Igor Julio dos Santos de Paulo",
-    "short": "Igor",
-    "status": "Unavailable",
-    "news": "Has joined Burnley permanently",
-    "chance": 0,
-    "added": "2026-09-02T15:38:15.529699Z"
-   },
-   {
     "name": "Mitoma Kaoru",
     "short": "Mitoma",
     "status": "Injured",
     "news": "Hamstring injury - Unknown return date",
     "chance": 0,
     "added": "2026-07-24T18:30:10.661894Z"
-   },
-   {
-    "name": "Facundo Buonanotte",
-    "short": "Buonanotte",
-    "status": "Unavailable",
-    "news": "Has joined Elche on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-10T14:03:07.561436Z"
-   },
-   {
-    "name": "Harry Howell",
-    "short": "Howell",
-    "status": "Unavailable",
-    "news": "Has joined Leicester City on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-17T13:53:19.019938Z"
-   },
-   {
-    "name": "Tom Watson",
-    "short": "Watson",
-    "status": "Unavailable",
-    "news": "Has joined Leicester City on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-03T14:05:44.459483Z"
    },
    {
     "name": "Zadok Yohanna",
@@ -323,14 +179,6 @@
     "added": "2026-11-23T14:30:06.034940Z"
    },
    {
-    "name": "Amario Cozier-Duberry",
-    "short": "Cozier-Duberry",
-    "status": "Unavailable",
-    "news": "Has joined Middlesbrough on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T15:38:15.552951Z"
-   },
-   {
     "name": "Stefanos Tzimas",
     "short": "Tzimas",
     "status": "Doubtful",
@@ -341,44 +189,12 @@
   ],
   "Chelsea": [
    {
-    "name": "Robert Lynch S\u00e1nchez",
-    "short": "S\u00e1nchez",
-    "status": "Unavailable",
-    "news": "Has joined Como on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:20:41.841936Z"
-   },
-   {
-    "name": "Filip J\u00f6rgensen",
-    "short": "J\u00f6rgensen",
-    "status": "Unavailable",
-    "news": "Has joined RC Strasbourg on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-12T14:07:02.607115Z"
-   },
-   {
     "name": "Reece James",
     "short": "James",
     "status": "Injured",
     "news": "Knee injury - Unknown return date",
     "chance": 0,
     "added": "2026-10-10T13:30:08.699019Z"
-   },
-   {
-    "name": "Trevoh Chalobah",
-    "short": "Chalobah",
-    "status": "Unavailable",
-    "news": "Has joined Como permanently",
-    "chance": 0,
-    "added": "2026-08-10T14:03:50.769483Z"
-   },
-   {
-    "name": "Beno\u00eet Badiashile Mukinayi",
-    "short": "B.Badiashile",
-    "status": "Unavailable",
-    "news": "Has joined Napoli on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-25T14:03:47.079414Z"
    },
    {
     "name": "Jorrel Hato",
@@ -389,36 +205,12 @@
     "added": "2026-10-29T22:00:09.909621Z"
    },
    {
-    "name": "Mamadou Sarr",
-    "short": "M.Sarr",
-    "status": "Unavailable",
-    "news": "Has joined Real Sociedad on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-29T00:34:23.077418Z"
-   },
-   {
-    "name": "D\u00e1rio Lu\u00eds Essugo",
-    "short": "D.Essugo",
-    "status": "Unavailable",
-    "news": "Has joined RC Strasbourg on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:20:41.865225Z"
-   },
-   {
     "name": "Jo\u00e3o Pedro Junqueira de Jesus",
     "short": "Jo\u00e3o Pedro",
     "status": "Injured",
     "news": "Thigh injury - Unknown return date",
     "chance": 0,
     "added": "2026-10-24T16:30:09.687729Z"
-   },
-   {
-    "name": "Marc Guiu Paz",
-    "short": "Marc Guiu",
-    "status": "Unavailable",
-    "news": "Has joined RB Leipzig permanently",
-    "chance": 0,
-    "added": "2026-09-01T13:24:48.857362Z"
    },
    {
     "name": "Aaron Anselmino",
@@ -455,28 +247,12 @@
     "added": "2026-09-02T15:44:14.839336Z"
    },
    {
-    "name": "Liam Kitching",
-    "short": "Kitching",
-    "status": "Unavailable",
-    "news": "Has joined Sheffield United on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:21:03.612394Z"
-   },
-   {
     "name": "Luke Woolfenden",
     "short": "Woolfenden",
     "status": "Injured",
     "news": "Knee injury - Unknown return date",
     "chance": 0,
     "added": "2026-08-27T14:56:28.718566Z"
-   },
-   {
-    "name": "Miguel Brau",
-    "short": "Brau",
-    "status": "Unavailable",
-    "news": "Has joined Academico de Viseu on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-29T00:35:59.980316Z"
    },
    {
     "name": "Josh Eccles",
@@ -487,44 +263,12 @@
     "added": "2026-09-10T18:30:08.877110Z"
    },
    {
-    "name": "Raphael Borges Rodrigues",
-    "short": "Borges Rodrigues",
-    "status": "Unavailable",
-    "news": "Has joined Burton Albion on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T15:44:14.868001Z"
-   },
-   {
-    "name": "Kai Andrews",
-    "short": "Andrews",
-    "status": "Unavailable",
-    "news": "Has joined Oxford United on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-29T00:35:59.998520Z"
-   },
-   {
     "name": "Haji Wright",
     "short": "Wright",
     "status": "Injured",
     "news": "Lack of match fitness - Unknown return date",
     "chance": 0,
     "added": "2026-08-14T22:00:07.214508Z"
-   },
-   {
-    "name": "Jahnoah Markelo",
-    "short": "Markelo",
-    "status": "Unavailable",
-    "news": "Has joined Shabab Al-Ahli Dubai permanently",
-    "chance": 0,
-    "added": "2026-08-17T13:53:55.791223Z"
-   },
-   {
-    "name": "Norman Bassette",
-    "short": "Bassette",
-    "status": "Unavailable",
-    "news": "Has joined KVC Westerlo on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-07-28T12:58:50.001768Z"
    },
    {
     "name": "Taiwo Awoniyi",
@@ -536,14 +280,6 @@
    }
   ],
   "Crystal Palace": [
-   {
-    "name": "Borna Sosa",
-    "short": "Sosa",
-    "status": "Unavailable",
-    "news": "Has joined FC Cologne on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:03:25.710518Z"
-   },
    {
     "name": "Chadi Riad Dnanou",
     "short": "Chadi Riad",
@@ -559,46 +295,6 @@
     "news": "Groin injury - Expected back 13 Dec",
     "chance": 0,
     "added": "2026-10-27T10:30:09.385934Z"
-   },
-   {
-    "name": "Justin Devenny",
-    "short": "Devenny",
-    "status": "Unavailable",
-    "news": "Has joined Stoke City permanently",
-    "chance": 0,
-    "added": "2026-09-02T15:41:07.346849Z"
-   },
-   {
-    "name": "Romain Esse",
-    "short": "Esse",
-    "status": "Unavailable",
-    "news": "Has joined Millwall on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T15:41:07.376544Z"
-   },
-   {
-    "name": "Matheus Fran\u00e7a de Oliveira",
-    "short": "M.Fran\u00e7a",
-    "status": "Unavailable",
-    "news": "Has joined Alverca on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-11T14:42:19.322912Z"
-   },
-   {
-    "name": "Jesurun Rak-Sakyi",
-    "short": "J.Rak-Sakyi",
-    "status": "Unavailable",
-    "news": "has joined  Kasimpasa on loan for the rest of the seaon.",
-    "chance": 0,
-    "added": "2026-09-10T09:12:47.224598Z"
-   },
-   {
-    "name": "Rio Cardines",
-    "short": "Cardines",
-    "status": "Unavailable",
-    "news": "Has joined Bristol City on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-12T14:08:46.501813Z"
    },
    {
     "name": "Christantus Uche",
@@ -633,30 +329,6 @@
     "news": "Achilles injury - Unknown return date",
     "chance": 0,
     "added": "2026-12-01T14:30:05.394959Z"
-   },
-   {
-    "name": "Nathan Patterson",
-    "short": "Patterson",
-    "status": "Unavailable",
-    "news": "Has joined Torino permanently",
-    "chance": 0,
-    "added": "2026-09-02T16:05:23.326971Z"
-   },
-   {
-    "name": "Adam Aznou",
-    "short": "Aznou",
-    "status": "Unavailable",
-    "news": "Has joined Malaga on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-01T13:23:16.934847Z"
-   },
-   {
-    "name": "Norberto Bercique Gomes Betuncal",
-    "short": "Beto",
-    "status": "Unavailable",
-    "news": "Has joined Fiorentina permanently",
-    "chance": 0,
-    "added": "2026-09-02T16:05:23.357221Z"
    }
   ],
   "Fulham": [
@@ -667,14 +339,6 @@
     "news": "Achilles injury - Unknown return date",
     "chance": 0,
     "added": "2026-11-20T11:30:05.525769Z"
-   },
-   {
-    "name": "Alfie McNally",
-    "short": "McNally",
-    "status": "Unavailable",
-    "news": "Has joined York City on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-01T13:25:11.231240Z"
    },
    {
     "name": "Emile Smith Rowe",
@@ -709,14 +373,6 @@
     "added": "2026-12-06T14:30:06.458086Z"
    },
    {
-    "name": "Luc De Fougerolles",
-    "short": "De Fougerolles",
-    "status": "Unavailable",
-    "news": "has joined  Real Salt Lake on loan for the rest of the seaon.",
-    "chance": 0,
-    "added": "2026-08-28T11:30:08.336405Z"
-   },
-   {
     "name": "Hugo Larsson",
     "short": "Larsson",
     "status": "Injured",
@@ -735,84 +391,12 @@
     "added": "2026-11-22T15:00:05.901794Z"
    },
    {
-    "name": "Harvey Cartwright",
-    "short": "Cartwright",
-    "status": "Unavailable",
-    "news": "Has joined Grimsby Town on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-07-29T13:00:27.959925Z"
-   },
-   {
-    "name": "Thimoth\u00e9e Lo-Tutala",
-    "short": "Lo-Tutala",
-    "status": "Unavailable",
-    "news": "Has joined Colchester United on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-17T13:50:27.125537Z"
-   },
-   {
-    "name": "Cody Drameh",
-    "short": "Drameh",
-    "status": "Unavailable",
-    "news": "Has joined Genoa permanently",
-    "chance": 0,
-    "added": "2026-09-02T16:09:06.479140Z"
-   },
-   {
-    "name": "Matty Jacob",
-    "short": "Jacob",
-    "status": "Unavailable",
-    "news": "Has joined Newport County on loan until January",
-    "chance": 0,
-    "added": "2026-08-02T09:00:11.038361Z"
-   },
-   {
-    "name": "Liam Millar",
-    "short": "Millar",
-    "status": "Unavailable",
-    "news": "Has joined Birmingham on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T15:36:41.038103Z"
-   },
-   {
     "name": "Eliot Matazo",
     "short": "Matazo",
     "status": "Injured",
     "news": "Knee injury - Unknown return date",
     "chance": 0,
     "added": "2026-07-23T12:01:23.532635Z"
-   },
-   {
-    "name": "Abu Kamara",
-    "short": "Kamara",
-    "status": "Unavailable",
-    "news": "Has joined Portsmouth permanently",
-    "chance": 0,
-    "added": "2026-08-12T14:08:23.542043Z"
-   },
-   {
-    "name": "David Akintola",
-    "short": "Akintola",
-    "status": "Unavailable",
-    "news": "Has joined Omonoia FC permanently",
-    "chance": 0,
-    "added": "2026-09-11T14:42:38.120231Z"
-   },
-   {
-    "name": "Enis Destan",
-    "short": "Destan",
-    "status": "Unavailable",
-    "news": "Has joined Konyaspor permanently",
-    "chance": 0,
-    "added": "2026-08-17T13:50:27.145733Z"
-   },
-   {
-    "name": "Mason Burstow",
-    "short": "Burstow",
-    "status": "Unavailable",
-    "news": "Has joined Sheffield Wednesday on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-03T14:05:20.234842Z"
    },
    {
     "name": "Matt Targett",
@@ -857,76 +441,12 @@
   ],
   "Ipswich Town": [
    {
-    "name": "Ben Johnson",
-    "short": "Johnson",
-    "status": "Unavailable",
-    "news": "Has joined Stoke City on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-04T12:36:56.236331Z"
-   },
-   {
     "name": "Darnell Furlong",
     "short": "Furlong",
     "status": "Injured",
     "news": "Knee injury - Unknown return date",
     "chance": 0,
     "added": "2026-12-04T14:30:06.267186Z"
-   },
-   {
-    "name": "Wes Burns",
-    "short": "Burns",
-    "status": "Unavailable",
-    "news": "Has joined Leicester City permanently",
-    "chance": 0,
-    "added": "2026-08-10T14:02:47.597478Z"
-   },
-   {
-    "name": "Chiedozie Ogbene",
-    "short": "Ogbene",
-    "status": "Unavailable",
-    "news": "Has joined Lincoln City on loan until January",
-    "chance": 0,
-    "added": "2026-09-02T16:04:17.497385Z"
-   },
-   {
-    "name": "George Hirst",
-    "short": "Hirst",
-    "status": "Unavailable",
-    "news": "Has joined Stoke City permanently",
-    "chance": 0,
-    "added": "2026-08-21T13:06:08.606019Z"
-   },
-   {
-    "name": "Sam Szmodics",
-    "short": "Szmodics",
-    "status": "Unavailable",
-    "news": "Has joined Derby County on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-17T13:51:41.713979Z"
-   },
-   {
-    "name": "Ali Al-Hamadi",
-    "short": "Al-Hamadi",
-    "status": "Unavailable",
-    "news": "Has joined Sheffield Wednesday on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-27T14:54:10.215357Z"
-   },
-   {
-    "name": "Kayne van Oevelen",
-    "short": "Van Oevelen",
-    "status": "Unavailable",
-    "news": "Has joined Valencia on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-25T14:04:09.529320Z"
-   },
-   {
-    "name": "Cameron Humphreys",
-    "short": "Humphreys",
-    "status": "Unavailable",
-    "news": "Has joined Huddersfield Town on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:04:17.524642Z"
    },
    {
     "name": "Exequiel Palacios",
@@ -938,22 +458,6 @@
    }
   ],
   "Leeds": [
-   {
-    "name": "Lucas Estella Perri",
-    "short": "Perri",
-    "status": "Unavailable",
-    "news": "Has joined Torino on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-01T13:12:39.210133Z"
-   },
-   {
-    "name": "Sebastiaan Bornauw",
-    "short": "Bornauw",
-    "status": "Unavailable",
-    "news": "Has joined Hamburg SV on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-19T13:56:14.645970Z"
-   },
    {
     "name": "Noah Okafor",
     "short": "Okafor",
@@ -971,30 +475,6 @@
     "added": "2026-12-11T13:30:06.410658Z"
    },
    {
-    "name": "Wilfried Gnonto",
-    "short": "Gnonto",
-    "status": "Unavailable",
-    "news": "Has joined ACF Fiorentina on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:04:47.189648Z"
-   },
-   {
-    "name": "Jack Harrison",
-    "short": "Harrison",
-    "status": "Unavailable",
-    "news": "Has joined New England Revolution permanently",
-    "chance": 0,
-    "added": "2026-07-28T12:59:09.492431Z"
-   },
-   {
-    "name": "Jo\u00ebl Piroe",
-    "short": "Piroe",
-    "status": "Unavailable",
-    "news": "Has joined West Ham United on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-19T13:56:14.666726Z"
-   },
-   {
     "name": "Mateo Joseph Fern\u00e1ndez-Regatillo",
     "short": "Mateo Joseph",
     "status": "Injured",
@@ -1004,14 +484,6 @@
    }
   ],
   "Liverpool": [
-   {
-    "name": "Armin Pecsi",
-    "short": "Pecsi",
-    "status": "Unavailable",
-    "news": "Has joined TSV Hartberg on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-18T14:11:18.638344Z"
-   },
    {
     "name": "Vitezslav Jaros",
     "short": "Jaros",
@@ -1037,14 +509,6 @@
     "added": "2026-07-23T12:01:23.596909Z"
    },
    {
-    "name": "Calvin Ramsay",
-    "short": "Ramsay",
-    "status": "Unavailable",
-    "news": "Has joined St Mirren on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-26T14:05:26.748768Z"
-   },
-   {
     "name": "Ryan Gravenberch",
     "short": "Gravenberch",
     "status": "Injured",
@@ -1053,36 +517,12 @@
     "added": "2026-11-03T17:00:09.626695Z"
    },
    {
-    "name": "Curtis Jones",
-    "short": "C.Jones",
-    "status": "Unavailable",
-    "news": "Has joined Internazionale permanently",
-    "chance": 0,
-    "added": "2026-08-16T18:30:07.426408Z"
-   },
-   {
-    "name": "Stefan Baj\u010deti\u0107 Maquieira",
-    "short": "Bajcetic",
-    "status": "Unavailable",
-    "news": "Has joined Celta Vigo permanently",
-    "chance": 0,
-    "added": "2026-07-23T12:01:23.628373Z"
-   },
-   {
     "name": "Hugo Ekitik\u00e9",
     "short": "Ekitik\u00e9",
     "status": "Injured",
     "news": "Achilles injury - Unknown return date",
     "chance": 0,
     "added": "2026-07-23T12:01:23.643771Z"
-   },
-   {
-    "name": "Harvey Elliott",
-    "short": "Elliott",
-    "status": "Unavailable",
-    "news": "Has joined Valencia on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:05:49.104326Z"
    },
    {
     "name": "Virgil van Dijk",
@@ -1094,62 +534,6 @@
    }
   ],
   "Man City": [
-   {
-    "name": "Max Alleyne",
-    "short": "Alleyne",
-    "status": "Unavailable",
-    "news": "Has joined Burnley on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-18T14:11:56.324656Z"
-   },
-   {
-    "name": "Rodrigo 'Rodri' Hernandez Cascante",
-    "short": "Rodrigo",
-    "status": "Unavailable",
-    "news": "Has joined Barcelona permanently",
-    "chance": 0,
-    "added": "2026-07-23T12:01:23.675537Z"
-   },
-   {
-    "name": "Tijjani Reijnders",
-    "short": "Reijnders",
-    "status": "Unavailable",
-    "news": "Has joined Al Qadsiah permanently",
-    "chance": 0,
-    "added": "2026-08-20T14:02:58.154273Z"
-   },
-   {
-    "name": "Claudio Echeverri",
-    "short": "Echeverri",
-    "status": "Unavailable",
-    "news": "Has joined Benfica on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-03T15:41:24.710479Z"
-   },
-   {
-    "name": "Kalvin Phillips",
-    "short": "Phillips",
-    "status": "Unavailable",
-    "news": "Has joined Sheffield United on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-18T14:11:56.348781Z"
-   },
-   {
-    "name": "Divine Mukasa",
-    "short": "Mukasa",
-    "status": "Unavailable",
-    "news": "has joined West Ham on loan for the rest of the seaon.",
-    "chance": 0,
-    "added": "2026-09-03T10:34:10.733520Z"
-   },
-   {
-    "name": "Jeremy Monga",
-    "short": "Monga",
-    "status": "Unavailable",
-    "news": "Has joined Swansea City on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:02:01.136760Z"
-   },
    {
     "name": "Mateo Kova\u010di\u0107",
     "short": "Kova\u010di\u0107",
@@ -1169,28 +553,12 @@
     "added": "2026-11-03T22:00:07.995956Z"
    },
    {
-    "name": "Altay Bay\u0131nd\u0131r",
-    "short": "Bayindir",
-    "status": "Unavailable",
-    "news": "Has joined Celta Vigo on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-10T14:02:28.608415Z"
-   },
-   {
     "name": "Leny Yoro",
     "short": "Yoro",
     "status": "Injured",
     "news": "Hamstring injury - Unknown return date",
     "chance": 0,
     "added": "2026-12-05T17:00:06.700257Z"
-   },
-   {
-    "name": "Tyler Fredricson",
-    "short": "Fredricson",
-    "status": "Unavailable",
-    "news": "Has joined Lausanne-Sport permanently",
-    "chance": 0,
-    "added": "2026-08-18T14:12:31.904433Z"
    },
    {
     "name": "Manuel Ugarte Ribeiro",
@@ -1201,28 +569,12 @@
     "added": "2026-07-23T12:01:23.706702Z"
    },
    {
-    "name": "Toby Collyer",
-    "short": "Collyer",
-    "status": "Unavailable",
-    "news": "Has joined West Brom permanently",
-    "chance": 0,
-    "added": "2026-09-01T13:16:48.584385Z"
-   },
-   {
     "name": "Benjamin Sesko",
     "short": "\u0160e\u0161ko",
     "status": "Injured",
     "news": "Shin injury - Unknown return date",
     "chance": 0,
     "added": "2026-09-20T19:30:08.505755Z"
-   },
-   {
-    "name": "Chido Obi",
-    "short": "Obi",
-    "status": "Unavailable",
-    "news": "Has joined Willem II on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-14T16:12:42.090874Z"
    },
    {
     "name": "Lisandro Mart\u00ednez",
@@ -1267,38 +619,6 @@
     "added": "2026-12-06T14:30:06.617747Z"
    },
    {
-    "name": "Alex Murphy",
-    "short": "A.Murphy",
-    "status": "Unavailable",
-    "news": "Has joined FC Kaiserslautern on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-12T14:05:29.224600Z"
-   },
-   {
-    "name": "Nick Woltemade",
-    "short": "Woltemade",
-    "status": "Unavailable",
-    "news": "Has joined Juventus on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:07:16.549304Z"
-   },
-   {
-    "name": "Sean Neave",
-    "short": "Neave",
-    "status": "Unavailable",
-    "news": "Has joined Wolves on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-04T12:37:43.515176Z"
-   },
-   {
-    "name": "Leo Shahar",
-    "short": "Shahar",
-    "status": "Unavailable",
-    "news": "has joined Arouca on loan for the rest of the seaon.",
-    "chance": 0,
-    "added": "2026-09-11T14:41:57.406766Z"
-   },
-   {
     "name": "Anthony Elanga",
     "short": "Elanga",
     "status": "Doubtful",
@@ -1317,14 +637,6 @@
   ],
   "Nott'm Forest": [
    {
-    "name": "Felipe Rodrigues da Silva",
-    "short": "Morato",
-    "status": "Unavailable",
-    "news": "Has joined West Ham on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:19:54.503286Z"
-   },
-   {
     "name": "Murillo Costa dos Santos",
     "short": "Murillo",
     "status": "Suspended",
@@ -1339,38 +651,6 @@
     "news": "Knee injury - Unknown return date",
     "chance": 0,
     "added": "2026-07-23T12:01:23.816304Z"
-   },
-   {
-    "name": "Zach Abbott",
-    "short": "Abbott",
-    "status": "Unavailable",
-    "news": "Has joined Southampton on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:19:54.536676Z"
-   },
-   {
-    "name": "Tyler Bindon",
-    "short": "Bindon",
-    "status": "Unavailable",
-    "news": "Has joined Charlton Athletic on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-01T13:16:05.383880Z"
-   },
-   {
-    "name": "Omari Hutchinson",
-    "short": "Hutchinson",
-    "status": "Unavailable",
-    "news": "Has joined AC Milan on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-01T13:23:52.340206Z"
-   },
-   {
-    "name": "Dilane Bakwa",
-    "short": "Bakwa",
-    "status": "Unavailable",
-    "news": "Has joined Lille on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-27T14:53:03.381941Z"
    },
    {
     "name": "James McAtee",
@@ -1407,46 +687,6 @@
     "added": "2026-11-21T17:30:05.822258Z"
    },
    {
-    "name": "Guglielmo Vicario",
-    "short": "Vicario",
-    "status": "Unavailable",
-    "news": "Has joined Juventus on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-19T13:55:33.193962Z"
-   },
-   {
-    "name": "Cristian Romero",
-    "short": "Romero",
-    "status": "Unavailable",
-    "news": "Has joined Atletico Madrid permanently",
-    "chance": 0,
-    "added": "2026-08-17T13:49:05.465401Z"
-   },
-   {
-    "name": "Djed Spence",
-    "short": "Spence",
-    "status": "Unavailable",
-    "news": "Has joined Internazionale permanently",
-    "chance": 0,
-    "added": "2026-08-18T14:13:08.454214Z"
-   },
-   {
-    "name": "Ashley Phillips",
-    "short": "Phillips",
-    "status": "Unavailable",
-    "news": "Has joined Middlesbrough permanently",
-    "chance": 0,
-    "added": "2026-08-18T14:13:08.474144Z"
-   },
-   {
-    "name": "Jo\u00e3o Victor de Souza Menezes",
-    "short": "Souza",
-    "status": "Unavailable",
-    "news": "Has joined FC Porto on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-01T13:24:26.858636Z"
-   },
-   {
     "name": "Xavi Simons",
     "short": "Xavi",
     "status": "Injured",
@@ -1463,36 +703,12 @@
     "added": "2026-07-23T12:01:23.879434Z"
    },
    {
-    "name": "Pape Matar Sarr",
-    "short": "P.M.Sarr",
-    "status": "Unavailable",
-    "news": "Has joined Juventus on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-02T16:02:43.386849Z"
-   },
-   {
-    "name": "Mikey Moore",
-    "short": "Moore",
-    "status": "Unavailable",
-    "news": "Has joined FC K\u00f6ln on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-09-04T12:39:48.098158Z"
-   },
-   {
     "name": "Richarlison de Andrade",
     "short": "Richarlison",
     "status": "Unavailable",
     "news": "not included in squad.",
     "chance": 0,
     "added": "2026-09-04T12:32:39.183614Z"
-   },
-   {
-    "name": "Dane Scarlett",
-    "short": "Scarlett",
-    "status": "Unavailable",
-    "news": "Has joined Leyton Orient permanently",
-    "chance": 0,
-    "added": "2026-09-02T16:02:43.413625Z"
    },
    {
     "name": "Mykhailo Mudryk",
@@ -1505,44 +721,12 @@
   ],
   "Sunderland": [
    {
-    "name": "Anthony Patterson",
-    "short": "Patterson",
-    "status": "Unavailable",
-    "news": "Has joined Wrexham permanently",
-    "chance": 0,
-    "added": "2026-08-12T14:08:03.064533Z"
-   },
-   {
     "name": "Daniel Ballard",
     "short": "Ballard",
     "status": "Injured",
     "news": "Hamstring injury - Unknown return date",
     "chance": 0,
     "added": "2026-09-25T21:30:10.370384Z"
-   },
-   {
-    "name": "Jenson Seelt",
-    "short": "Seelt",
-    "status": "Unavailable",
-    "news": "Has joined Swansea City on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-29T00:34:52.425076Z"
-   },
-   {
-    "name": "Leo Fuhr Hjelde",
-    "short": "Hjelde",
-    "status": "Unavailable",
-    "news": "Has joined KV Mechelen on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-12T14:08:03.081789Z"
-   },
-   {
-    "name": "Arthur Masuaku",
-    "short": "Masuaku",
-    "status": "Unavailable",
-    "news": "Has joined Konyaspor permanently",
-    "chance": 0,
-    "added": "2026-08-12T14:08:03.097784Z"
    },
    {
     "name": "Enzo Le F\u00e9e",
@@ -1559,14 +743,6 @@
     "news": "Calf injury - Unknown return date",
     "chance": 0,
     "added": "2026-11-08T14:30:09.504002Z"
-   },
-   {
-    "name": "Simon Adingra",
-    "short": "Adingra",
-    "status": "Unavailable",
-    "news": "Has joined Ajax on loan for the rest of the season",
-    "chance": 0,
-    "added": "2026-08-20T14:00:08.416985Z"
    },
    {
     "name": "Romaine Mundle",
