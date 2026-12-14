@@ -90,6 +90,8 @@ tr.rel:not(.me) td{background:color-mix(in srgb,var(--loss) 7%,transparent)}
 .nhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.nhead h3{margin:0}
 .news .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--hot);margin-right:6px;vertical-align:middle}
 .news:not(.unread) b{font-weight:600;color:var(--mute)}
+.lsrow{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.mid{font-size:28px;font-weight:800;line-height:1.1}
 .msg{padding:24px;text-align:center;color:var(--mute)}
 .foot{font-size:13px;color:var(--mute);margin-top:16px;text-align:center}
 button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
@@ -165,6 +167,7 @@ async function show(id){
   <div class="grid">
     ${live?`<div class="card"><h3>Live now · ${esc(live.detail)}</h3>${matchHTML(live,true)}</div>`:''}
     <div class="card"><h3>League position</h3><div class="big">${ord(me.rank)}</div><div class="sub">${esc(me.pts)} pts · ${esc(me.p)} played · GD ${esc(me.gd)}</div>
+      <div id="lastsz"></div>
       <h3 style="margin-top:14px">Form (last 5)</h3><div class="form">${form.map(f=>`<span class="${f.res}">${f.res}</span>`).join('')||'<span class="sub">–</span>'}</div></div>
     <div class="card"><h3>Next fixture${next&&next.comp?' · '+esc(next.comp):''}</h3>${next?matchHTML(next,false)+`<div class="sub">${when(next.date)}${next.venue?' · '+esc(next.venue):''}</div><div class="sub" id="cd"></div><div class="odds" data-ev="${esc(next.evId)}" data-home="${next.H.id==id?1:0}" data-pre="0"></div><div class="h2h" data-opp="${esc(next.H.id==id?next.A.id:next.H.id)}"></div>`:'<div class="sub">No fixture found</div>'}</div>
     <div class="card"><h3>Last result${last&&last.comp?' · '+esc(last.comp):''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div><div class="odds" data-ev="${esc(last.evId)}" data-home="${last.H.id==id?1:0}" data-pre="1"></div><div class="h2h" data-opp="${esc(last.H.id==id?last.A.id:last.H.id)}"></div>`:'<div class="sub">No result yet</div>'}</div>
@@ -371,8 +374,7 @@ async function injuries(id,me){
 
 const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
 async function lastSeason(id,me){
-  const box=document.createElement('div');box.className='card full';box.innerHTML='<h3>This time last season</h3><div class="sub">Working it out…</div>';
-  $('#out').appendChild(box);
+  const box=$('#lastsz');if(!box)return;const H='<h3 style="margin-top:14px">This time last season</h3>';box.innerHTML=H+'<div class="sub">Working it out…</div>';
   try{
     const now=new Date(),startYr=(now.getMonth()>=6?now.getFullYear():now.getFullYear()-1)-1;
     const from=new Date(startYr,6,1),to=new Date(now.getFullYear()-1,now.getMonth(),now.getDate());
@@ -404,14 +406,15 @@ async function lastSeason(id,me){
     const pos=rows.findIndex(r=>r.id==id);
     let finTxt='';
     {const e=finEntries.find(e=>e.team.id==id);if(e)finTxt=`Finished last season ${ord(stat(e,'rank'))} with ${esc(stat(e,'points'))} pts.`}
-    if(pos<0){box.innerHTML=`<h3>This time last season</h3><div class="sub">${esc(me.short)} were not in the Premier League on this date last season.</div>`;return}
+    if(pos<0){box.innerHTML=H+`<div class="sub">Not in the Premier League on this date last season.</div>`;return}
     const r=rows[pos],dPts=(+me.pts)-r.pts,dPos=(pos+1)-me.rank;
     const diff=v=>v===0?'same place':`${v>0?'up':'down'} ${Math.abs(v)} place${Math.abs(v)===1?'':'s'}`;
-    box.innerHTML=`<h3>This time last season · ${to.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</h3>
-      <div class="grid"><div><div class="big">${ord(pos+1)}</div><div class="sub">${r.pts} pts · ${r.p} played · GD ${r.gf-r.ga}</div></div>
-      <div><div class="big" style="color:${dPts>0?'var(--win)':dPts<0?'var(--loss)':'inherit'}">${dPts>0?'+':''}${dPts}</div><div class="sub">points now vs then · ${diff(dPos)}</div></div></div>
-      ${finTxt?`<div class="sub" style="margin-top:8px">${finTxt}</div>`:''}`;
-  }catch(e){box.innerHTML=`<h3>This time last season</h3><div class="sub">Could not load last season.<br><small>${esc(e.message)}</small></div>`}
+    const col=dPts>0?'var(--win)':dPts<0?'var(--loss)':'inherit';
+    box.innerHTML=`<h3 style="margin-top:14px">This time last season · ${to.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</h3>
+      <div class="lsrow"><span class="mid">${ord(pos+1)}</span><span class="sub">${r.pts} pts · ${r.p} played · GD ${r.gf-r.ga}</span></div>
+      <div class="sub"><b style="color:${col}">${dPts>0?'+':''}${dPts} pts</b> now · ${diff(dPos)}</div>
+      ${finTxt?`<div class="sub">${finTxt}</div>`:''}`;
+  }catch(e){box.innerHTML=H+`<div class="sub">Could not load last season.<br><small>${esc(e.message)}</small></div>`}
 }
 
 const readStore={get(){try{return new Set(JSON.parse(localStorage.getItem('readNews')||'[]'))}catch(e){return new Set()}},
