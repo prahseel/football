@@ -82,6 +82,14 @@ svg text{fill:var(--mute);font-size:11px}
 tr.relline td{border-bottom:2px solid var(--loss)}
 tr.rel td:first-child{color:var(--loss);font-weight:800}
 tr.rel:not(.me) td{background:color-mix(in srgb,var(--loss) 7%,transparent)}
+.tabs{display:flex;gap:6px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:12px;position:relative;z-index:1}
+.tabs button{flex:1;border:0;background:none;font-weight:600;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--acc);color:#fff}
+.badge{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--hot);color:#fff;font-size:12px;font-weight:800;margin-left:4px}
+.badge[hidden]{display:none}
+.nhead{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}.nhead h3{margin:0}
+.news .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--hot);margin-right:6px;vertical-align:middle}
+.news:not(.unread) b{font-weight:600;color:var(--mute)}
 .msg{padding:24px;text-align:center;color:var(--mute)}
 .foot{font-size:13px;color:var(--mute);margin-top:16px;text-align:center}
 button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
@@ -93,7 +101,8 @@ button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px
     <select id="pick" aria-label="Choose team"><option>Loading teams…</option></select></div>
   <div class="hero" id="hero"><div><h2>Choose your team</h2><p>Live table, results and fixtures</p></div></div>
 </div></header>
-<main><div class="wrap" id="out"><div class="card msg">Loading…</div></div>
+<main><div class="wrap"><div class="tabs" role="tablist"><button role="tab" id="tab-ov" aria-selected="true">Overview</button><button role="tab" id="tab-news" aria-selected="false">News <span class="badge" id="nbadge" hidden></span></button></div></div>
+<div class="wrap" id="out"><div class="card msg">Loading…</div></div><div class="wrap" id="newsPane" hidden></div>
 <p class="foot">Data: ESPN public API. Odds are for information only. 18+ · BeGambleAware.org. <button id="refresh">Refresh</button></p></main>
 
 <script>
@@ -405,20 +414,36 @@ async function lastSeason(id,me){
   }catch(e){box.innerHTML=`<h3>This time last season</h3><div class="sub">Could not load last season.<br><small>${esc(e.message)}</small></div>`}
 }
 
+const readStore={get(){try{return new Set(JSON.parse(localStorage.getItem('readNews')||'[]'))}catch(e){return new Set()}},
+  save(set){try{localStorage.setItem('readNews',JSON.stringify([...set].slice(-400)))}catch(e){}}};
+let newsList=[];
+const artKey=a=>String(a.id||(a.links&&a.links.web&&a.links.web.href)||a.headline);
+function renderNews(title){
+  const read=readStore.get(),unread=newsList.filter(a=>!read.has(artKey(a))).length;
+  const bd=$('#nbadge');bd.textContent=unread;bd.hidden=!unread;
+  if(!newsList.length){$('#newsPane').innerHTML=`<div class="card full"><h3>${title||'Latest news'}</h3><div class="sub">No news found</div></div>`;return}
+  $('#newsPane').innerHTML=`<div class="card full"><div class="nhead"><h3>${title} · ${unread} unread</h3>${unread?'<button id="markall">Mark all read</button>':''}</div>`+newsList.map(a=>{
+    const k=artKey(a),url=(a.links&&a.links.web&&a.links.web.href)||'#',img=a.images&&a.images[0]&&a.images[0].url,un=!read.has(k);
+    return `<a class="news${un?' unread':''}" data-k="${esc(k)}" href="${esc(url)}" target="_blank" rel="noopener">${img?`<img src="${esc(img)}" alt="">`:''}<div><b>${un?'<span class="dot" aria-label="Unread"></span>':''}${esc(a.headline)}</b>${a.description?`<div class="sub">${esc(a.description)}</div>`:''}<div class="sub">${a.published?when(a.published):''}</div></div></a>`}).join('')+'</div>';
+  newsTitle=title;
+}
+let newsTitle='';
+$('#newsPane').addEventListener('click',e=>{
+  if(e.target.id==='markall'){const r=readStore.get();newsList.forEach(a=>r.add(artKey(a)));readStore.save(r);renderNews(newsTitle);return}
+  const el=e.target.closest('a.news[data-k]');if(!el)return;const r=readStore.get();r.add(el.dataset.k);readStore.save(r);setTimeout(()=>renderNews(newsTitle),300);
+});
+function setTab(t){const n=t==='news';$('#out').hidden=n;$('#newsPane').hidden=!n;$('#tab-ov').setAttribute('aria-selected',!n);$('#tab-news').setAttribute('aria-selected',n);try{localStorage.setItem('tab',t)}catch(e){}}
+$('#tab-ov').addEventListener('click',()=>setTab('ov'));$('#tab-news').addEventListener('click',()=>setTab('news'));
+try{if(localStorage.getItem('tab')==='news')setTab('news')}catch(e){}
 async function news(id,me){
-  const box=document.createElement('div');box.className='card full';box.innerHTML='<h3>Latest news</h3><div class="sub">Loading news…</div>';
-  $('#out').appendChild(box);
+  newsList=[];$('#newsPane').innerHTML='<div class="card full"><h3>Latest news</h3><div class="sub">Loading news…</div></div>';$('#nbadge').hidden=true;
   try{
     const d=await j(`${API}/site/v2/sports/soccer/eng.1/news?team=${encodeURIComponent(id)}&limit=50`);
     const all=d.articles||[];
     const mine=all.filter(a=>(a.categories||[]).some(c=>c.teamId==id||(c.team&&c.team.id==id)));
-    const list=(mine.length?mine:all).slice(0,8);
-    const title=mine.length?`Latest ${esc(me.short)} news`:'Latest Premier League news';
-    if(!list.length){box.innerHTML='<h3>Latest news</h3><div class="sub">No news found</div>';return}
-    box.innerHTML=`<h3>${title}</h3>`+list.map(a=>{
-      const url=(a.links&&a.links.web&&a.links.web.href)||'#';const img=a.images&&a.images[0]&&a.images[0].url;
-      return `<a class="news" href="${esc(url)}" target="_blank" rel="noopener">${img?`<img src="${esc(img)}" alt="">`:''}<div><b>${esc(a.headline)}</b>${a.description?`<div class="sub">${esc(a.description)}</div>`:''}<div class="sub">${a.published?when(a.published):''}</div></div></a>`}).join('');
-  }catch(e){box.innerHTML='<h3>Latest news</h3><div class="sub">Could not load news.</div>'}
+    newsList=(mine.length?mine:all).slice(0,15);
+    renderNews(mine.length?`Latest ${esc(me.short)} news`:'Latest Premier League news');
+  }catch(e){$('#newsPane').innerHTML='<div class="card full"><h3>Latest news</h3><div class="sub">Could not load news.</div></div>'}
 }
 let timer;
 function tick(d){clearInterval(timer);const f=()=>{const el=$('#cd');if(!el)return;let s=Math.max(0,(new Date(d)-Date.now())/1e3);
