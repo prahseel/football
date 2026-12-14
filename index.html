@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#14101c);--panel:light-dark(#fff,#1f1a2b);--ink:light-dark(#15111c,#f2eff7);--mute:light-dark(#6b6475,#a59fb2);--line:light-dark(#e3dfe8,#2e2740);--acc:#3d195b;--hot:#e90052;--win:#1a9e5a;--draw:#8a8496;--loss:#d63a3a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif}
+header{background:var(--acc);color:#fff;padding:20px 16px 72px}
+.wrap{max-width:760px;margin:0 auto}
+.top{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{font-size:15px;font-weight:600;margin:0;opacity:.8}
+select{font:inherit;font-size:16px;padding:10px 12px;border-radius:10px;border:0;min-height:44px;max-width:100%}
+.hero{display:flex;gap:16px;align-items:center;margin-top:20px}
+.hero img{width:72px;height:72px;object-fit:contain;background:#fff;border-radius:16px;padding:8px}
+.hero h2{font-size:clamp(28px,7vw,44px);line-height:1.05;margin:0;font-weight:800}
+.hero p{margin:4px 0 0;opacity:.85}
+main{padding:0 16px 40px;margin-top:-52px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.card{background:var(--panel);border-radius:16px;padding:16px;border:1px solid var(--line)}
+.card h3{margin:0 0 8px;font-size:13px;color:var(--mute);font-weight:600}
+.big{font-size:44px;font-weight:800;line-height:1}
+.sub{color:var(--mute);font-size:14px}
+.match{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;text-align:center;margin:8px 0}
+.match img{width:36px;height:36px;object-fit:contain;display:block;margin:0 auto 4px}
+.match .t{font-size:14px;font-weight:600}
+.score{font-size:30px;font-weight:800;white-space:nowrap}
+.form{display:flex;gap:6px;margin-top:6px}
+.form span{width:32px;height:32px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:14px}
+.W{background:var(--win)}.D{background:var(--draw)}.L{background:var(--loss)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line)}
+td:nth-child(2),th:nth-child(2){text-align:left}
+th{font-size:12px;color:var(--mute);font-weight:600}
+tr.me td{background:color-mix(in srgb,var(--hot) 14%,transparent);font-weight:800}
+.full{margin-top:12px}
+.msg{padding:24px;text-align:center;color:var(--mute)}
+.foot{font-size:13px;color:var(--mute);margin-top:16px;text-align:center}
+button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><h1>Premier League · team tracker</h1>
+    <select id="pick" aria-label="Choose team"><option>Loading teams…</option></select></div>
+  <div class="hero" id="hero"><div><h2>Choose your team</h2><p>Live table, results and fixtures</p></div></div>
+</div></header>
+<main><div class="wrap" id="out"><div class="card msg">Loading…</div></div>
+<p class="foot">Data: ESPN public API. <button id="refresh">Refresh</button></p></main>
+
+<script>
+{
+const API='https://site.api.espn.com/apis';
+const STAND=API+'/v2/sports/soccer/eng.1/standings';
+const SCHED=id=>API+`/site/v2/sports/soccer/eng.1/teams/${id}/schedule`;
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let table=[];
+const store={get(){try{return localStorage.getItem('teamId')}catch(e){return null}},set(v){try{localStorage.setItem('teamId',v)}catch(e){}}};
+
+async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status+' '+u);return r.json()}
+const stat=(e,n)=>{const s=(e.stats||[]).find(x=>x.name===n||x.type===n);return s?(s.displayValue??s.value):''};
+const logo=t=>(t.logos&&t.logos[0]&&t.logos[0].href)||t.logo||'';
+const sc=s=>s==null?'':(typeof s==='object'?(s.displayValue??s.value):s);
+const ord=n=>{n=+n;const s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])};
+const when=d=>new Date(d).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
+
+async function loadTable(){
+  const d=await j(STAND);
+  const g=(d.children&&d.children[0])||d;
+  table=(g.standings.entries||[]).map(e=>({id:e.team.id,name:e.team.displayName,short:e.team.shortDisplayName||e.team.displayName,logo:logo(e.team),
+    rank:+stat(e,'rank'),p:stat(e,'gamesPlayed'),w:stat(e,'wins'),dr:stat(e,'ties'),l:stat(e,'losses'),gd:stat(e,'pointDifferential'),pts:stat(e,'points')}))
+    .sort((a,b)=>a.rank-b.rank);
+  const sorted=[...table].sort((a,b)=>a.name.localeCompare(b.name));
+  $('#pick').innerHTML='<option value="">Choose team…</option>'+sorted.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');
+}
+
+function side(c){return{name:c.team.shortDisplayName||c.team.displayName,logo:logo(c.team),score:sc(c.score),id:c.team.id,win:c.winner}}
+function parse(ev,id){
+  const c=ev.competitions[0];const h=c.competitors.find(x=>x.homeAway==='home'),a=c.competitors.find(x=>x.homeAway==='away');
+  const st=(c.status||ev.status||{}).type||{};
+  const H=side(h),A=side(a);const me=H.id==id?H:A,them=H.id==id?A:H;
+  let res='';if(st.completed){const m=+me.score,t=+them.score;res=m>t?'W':m<t?'L':'D'}
+  return{date:ev.date,H,A,done:!!st.completed,state:st.state,detail:st.shortDetail||'',venue:(c.venue&&c.venue.fullName)||'',res,comp:(ev.league&&ev.league.abbreviation)||(ev.seasonType&&ev.seasonType.name)||''};
+}
+function matchHTML(m,showScore){
+  const s=showScore?`<div class="score">${esc(m.H.score)} – ${esc(m.A.score)}</div>`:`<div class="score">v</div>`;
+  const t=x=>`<div>${x.logo?`<img src="${esc(x.logo)}" alt="">`:''}<div class="t">${esc(x.name)}</div></div>`;
+  return `<div class="match">${t(m.H)}${s}${t(m.A)}</div>`;
+}
+
+async function show(id){
+  if(!id){$('#out').innerHTML='<div class="card msg">Pick a team above to start.</div>';return}
+  store.set(id);$('#pick').value=id;
+  const me=table.find(t=>t.id==id);
+  $('#hero').innerHTML=`${me.logo?`<img src="${esc(me.logo)}" alt="">`:''}<div><h2>${esc(me.name)}</h2><p>${ord(me.rank)} in the Premier League · ${esc(me.pts)} pts</p></div>`;
+  $('#out').innerHTML='<div class="card msg">Loading matches…</div>';
+  let evs=[];
+  const [past,fut]=await Promise.allSettled([j(SCHED(id)),j(SCHED(id)+'?fixture=true')]);
+  for(const r of [past,fut]) if(r.status==='fulfilled') evs.push(...(r.value.events||[]));
+  const seen=new Set();evs=evs.filter(e=>!seen.has(e.id)&&seen.add(e.id)).map(e=>parse(e,id)).sort((a,b)=>new Date(a.date)-new Date(b.date));
+  const done=evs.filter(e=>e.done),live=evs.find(e=>e.state==='in'),next=evs.find(e=>!e.done&&e.state!=='in'&&new Date(e.date)>Date.now()-3*36e5);
+  const last=done[done.length-1],form=done.slice(-5);
+  const i=table.findIndex(t=>t.id==id),from=Math.max(0,Math.min(i-3,table.length-7)),mini=table.slice(from,from+7);
+  const row=t=>`<tr class="${t.id==id?'me':''}"><td>${t.rank}</td><td>${esc(t.short)}</td><td>${esc(t.p)}</td><td>${esc(t.w)}</td><td>${esc(t.dr)}</td><td>${esc(t.l)}</td><td>${esc(t.gd)}</td><td>${esc(t.pts)}</td></tr>`;
+  const head='<thead><tr><th>#</th><th>Team</th><th>P</th><th>W</th><th>D</th><th>L</th><th>GD</th><th>Pts</th></tr></thead>';
+  $('#out').innerHTML=`
+  <div class="grid">
+    ${live?`<div class="card"><h3>Live now · ${esc(live.detail)}</h3>${matchHTML(live,true)}</div>`:''}
+    <div class="card"><h3>League position</h3><div class="big">${ord(me.rank)}</div><div class="sub">${esc(me.pts)} pts · ${esc(me.p)} played · GD ${esc(me.gd)}</div>
+      <h3 style="margin-top:14px">Form (last 5)</h3><div class="form">${form.map(f=>`<span class="${f.res}">${f.res}</span>`).join('')||'<span class="sub">–</span>'}</div></div>
+    <div class="card"><h3>Last result${last&&last.comp?' · '+esc(last.comp):''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div>`:'<div class="sub">No result yet</div>'}</div>
+    <div class="card"><h3>Next fixture${next&&next.comp?' · '+esc(next.comp):''}</h3>${next?matchHTML(next,false)+`<div class="sub">${when(next.date)}${next.venue?' · '+esc(next.venue):''}</div><div class="sub" id="cd"></div>`:'<div class="sub">No fixture found</div>'}</div>
+  </div>
+  <div class="card full"><h3>Table around ${esc(me.short)}</h3><table>${head}<tbody>${mini.map(row).join('')}</tbody></table>
+    <details style="margin-top:10px"><summary>Full table</summary><table>${head}<tbody>${table.map(row).join('')}</tbody></table></details></div>`;
+  if(next)tick(next.date);
+}
+let timer;
+function tick(d){clearInterval(timer);const f=()=>{const el=$('#cd');if(!el)return;let s=Math.max(0,(new Date(d)-Date.now())/1e3);
+  const dd=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);el.textContent=`Kick-off in ${dd}d ${h}h ${m}m`};f();timer=setInterval(f,30000)}
+
+async function start(){
+  try{await loadTable();await show(store.get()||'')}
+  catch(e){$('#out').innerHTML=`<div class="card msg">Could not load data. Check your connection and try again.<br><small>${esc(e.message)}</small></div>`}
+}
+$('#pick').addEventListener('change',e=>show(e.target.value).catch(err=>$('#out').innerHTML=`<div class="card msg">Error: ${esc(err.message)}</div>`));
+$('#refresh').addEventListener('click',start);
+start();
+}
+</script>
+</body>
+</html>
