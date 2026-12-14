@@ -43,6 +43,8 @@ tr.me td{background:color-mix(in srgb,var(--hot) 14%,transparent);font-weight:80
 .news img{width:96px;height:64px;object-fit:cover;border-radius:8px}
 .news:not(:has(img)){grid-template-columns:1fr}
 .news b{display:block;line-height:1.3}
+.inj{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
+.pill{color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
 .msg{padding:24px;text-align:center;color:var(--mute)}
 .foot{font-size:13px;color:var(--mute);margin-top:16px;text-align:center}
 button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
@@ -124,8 +126,26 @@ async function show(id){
   <div class="card full"><h3>Table around ${esc(me.short)}</h3><table>${head}<tbody>${mini.map(row).join('')}</tbody></table>
     <details style="margin-top:10px"><summary>Full table</summary><table>${head}<tbody>${table.map(row).join('')}</tbody></table></details></div>`;
   if(next)tick(next.date);
+  injuries(id,me);
   lastSeason(id,me);
   news(id,me);
+}
+
+const ALIAS={"man city":"manchester city","man utd":"manchester united","spurs":"tottenham","nott'm forest":"nottingham forest","wolves":"wolverhampton"};
+const norm=x=>String(x||'').toLowerCase().replace(/&/g,'and').replace(/\s+/g,' ').trim();
+async function injuries(id,me){
+  const box=document.createElement('div');box.className='card full';box.innerHTML='<h3>Injuries and suspensions</h3><div class="sub">Loading…</div>';
+  $('#out').appendChild(box);
+  try{
+    const r=await fetch('injuries.json',{cache:'no-store'});if(!r.ok)throw new Error('No injury file yet');
+    const d=await r.json();const full=norm(me.name);
+    const key=Object.keys(d.teams||{}).find(k=>{const n=norm(k);const a=ALIAS[n]||n;return full.includes(a)||a.includes(full)});
+    const list=key?d.teams[key]:[];
+    const col={Injured:'var(--loss)',Suspended:'var(--loss)',Unavailable:'var(--loss)',Doubtful:'#d98a00'};
+    const upd=d.updated?`<div class="sub" style="margin-top:8px">From Fantasy Premier League · updated ${when(d.updated)}</div>`:'';
+    if(!list.length){box.innerHTML=`<h3>Injuries and suspensions</h3><div class="sub">No injured, doubtful or suspended players listed.</div>${upd}`;return}
+    box.innerHTML=`<h3>Injuries and suspensions (${list.length})</h3>`+list.map(p=>`<div class="inj"><span class="pill" style="background:${col[p.status]||'var(--draw)'}">${esc(p.status)}${p.chance!=null?' · '+esc(p.chance)+'%':''}</span><div><b>${esc(p.name)}</b><div class="sub">${esc(p.news)}</div></div></div>`).join('')+upd;
+  }catch(e){box.innerHTML=`<h3>Injuries and suspensions</h3><div class="sub">Injury data not available yet.<br><small>${esc(e.message)}</small></div>`}
 }
 
 const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
