@@ -127,7 +127,28 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 let table=[];
 const store={get(){try{return localStorage.getItem('teamId')}catch(e){return null}},set(v){try{localStorage.setItem('teamId',v)}catch(e){}}};
 
-async function j(u){const r=await fetch(u);if(!r.ok)throw new Error(r.status+' '+u);return r.json()}
+// ---- data cache (browser Cache Storage) ----
+const MIN=6e4,DAY=864e5,CACHE='tt-data-v1';
+let freshSince=0; // Refresh time: short-lived data older than this is fetched again
+const curSeason=(()=>{const n=new Date();return n.getMonth()>=6?n.getFullYear():n.getFullYear()-1})();
+function ttlFor(u){
+  const s=u.match(/[?&]season=(\d{4})/);if(s)return +s[1]<curSeason?30*DAY:5*MIN; // past seasons never change
+  const d=u.match(/dates=\d{8}-(\d{8})/);if(d){const e=d[1],end=new Date(+e.slice(0,4),+e.slice(4,6)-1,+e.slice(6,8));return end<new Date(Date.now()-2*DAY)?30*DAY:5*MIN}
+  if(/\/news/.test(u))return 10*MIN;
+  return 5*MIN; // table, fixtures and results
+}
+async function openCache(){try{return self.caches?await caches.open(CACHE):null}catch(e){return null}}
+async function j(u,ttl){
+  ttl=ttl??ttlFor(u);const c=await openCache();let hit=null;
+  if(c){try{hit=await c.match(u)}catch(e){}}
+  if(hit){const at=+hit.headers.get('x-at')||0;if(Date.now()-at<ttl&&!(ttl<DAY&&at<freshSince))return hit.json()}
+  try{
+    const r=await fetch(u);if(!r.ok)throw new Error(r.status+' '+u);const body=await r.text();
+    if(c){c.put(u,new Response(body,{headers:{'content-type':'application/json','x-at':String(Date.now())}})).catch(()=>{})}
+    return JSON.parse(body);
+  }catch(e){if(hit)return hit.json();throw e} // offline or error: use old copy if there is one
+}
+async function pruneCache(){const c=await openCache();if(!c)return;try{for(const k of await c.keys()){const r=await c.match(k);if(r&&Date.now()-(+r.headers.get('x-at')||0)>31*DAY)c.delete(k)}}catch(e){}}
 const stat=(e,n)=>{const s=(e.stats||[]).find(x=>x.name===n||x.type===n);return s?(s.displayValue??s.value):''};
 const logo=t=>(t.logos&&t.logos[0]&&t.logos[0].href)||t.logo||'';
 const sc=s=>s==null?'':(typeof s==='object'?(s.displayValue??s.value):s);
@@ -190,8 +211,8 @@ async function show(id){
   if(next){const opp=next.H.id==id?next.A.id:next.H.id;$('#nextcard').addEventListener('click',()=>{if(table.some(t=>t.id==opp))compare(id,opp)})}
   if(last)$('#lastcard').addEventListener('click',()=>matchSheet(last,id));
   $('#tb').addEventListener('click',e=>{const tr=e.target.closest('tr[data-id]');if(tr&&tr.dataset.id!=id)compare(id,tr.dataset.id)});
-  document.querySelectorAll('.odds[data-ev]').forEach(showOdds);
-  document.querySelectorAll('.h2h[data-opp]').forEach(el=>showH2H(el,id));
+  $('#out').querySelectorAll('.odds[data-ev]').forEach(showOdds);
+  $('#out').querySelectorAll('.h2h[data-opp]').forEach(el=>showH2H(el,id));
   injuries(id,me);
   lastSeason(id,me);
   news(id,me);
@@ -203,7 +224,7 @@ const dec=a=>a>0?1+a/100:1+100/Math.abs(a);
 const frac=d=>{let b=FR[0],e=1e9;for(const f of FR){const x=Math.abs(1+f[0]/f[1]-d);if(x<e){e=x;b=f}}return b[0]===b[1]?'Evens':b[0]+'/'+b[1]};
 async function showOdds(el){
   try{
-    const d=await j(`${API}/site/v2/sports/soccer/eng.1/summary?event=${encodeURIComponent(el.dataset.ev)}`);
+    const d=await j(`${API}/site/v2/sports/soccer/eng.1/summary?event=${encodeURIComponent(el.dataset.ev)}`,el.dataset.pre==='1'?30*DAY:15*MIN);
     const o=[...(d.pickcenter||[]),...(d.odds||[])].find(x=>x&&(x.homeTeamOdds||x.moneyline));
     if(!o){el.innerHTML='<div class="sub">Odds not available</div>';return}
     let h,a,dr;
@@ -248,7 +269,7 @@ const STATKEYS=[['possessionPct','Possession %',1],['totalShots','Shots',1],['sh
 async function matchAverages(done,id){
   const last=done.slice(-5),sum={},cnt={};
   await Promise.all(last.map(async m=>{try{
-    const d=await j(`${API}/site/v2/sports/soccer/eng.1/summary?event=${encodeURIComponent(m.evId)}`);
+    const d=await j(`${API}/site/v2/sports/soccer/eng.1/summary?event=${encodeURIComponent(m.evId)}`,Date.now()-new Date(m.date)>DAY?30*DAY:10*MIN);
     const t=(d.boxscore&&d.boxscore.teams||[]).find(t=>t.team&&t.team.id==id);if(!t)return;
     for(const st of t.statistics||[]){const v=parseFloat(st.displayValue??st.value);if(isFinite(v)){sum[st.name]=(sum[st.name]||0)+v;cnt[st.name]=(cnt[st.name]||0)+1}}
   }catch(e){}}));
@@ -291,7 +312,7 @@ const MSTAT={possessionPct:['Possession %',1],totalShots:['Shots',1],shotsOnTarg
 async function matchSheet(m,id){
   const tm=t=>`<div>${t.logo?`<img src="${esc(t.logo)}" alt="">`:''}<b>${esc(t.name)}</b></div>`;
   const sh=openSheet(`${tm(m.H)}<div><div class="score" style="color:#fff">${esc(m.H.score)} – ${esc(m.A.score)}</div><small>${esc(m.comp||'')} · FT</small></div>${tm(m.A)}`);
-  let d;try{d=await j(`${API}/site/v2/sports/soccer/eng.1/summary?event=${encodeURIComponent(m.evId)}`)}catch(e){$('#cbody').innerHTML=`<div class="card msg">Could not load match stats.<br><small>${esc(e.message)}</small></div>`;return}
+  let d;try{d=await j(`${API}/site/v2/sports/soccer/eng.1/summary?event=${encodeURIComponent(m.evId)}`,Date.now()-new Date(m.date)>DAY?30*DAY:10*MIN)}catch(e){$('#cbody').innerHTML=`<div class="card msg">Could not load match stats.<br><small>${esc(e.message)}</small></div>`;return}
   const bt=(d.boxscore&&d.boxscore.teams)||[];
   const tH=bt.find(t=>t.team&&t.team.id==m.H.id),tA=bt.find(t=>t.team&&t.team.id==m.A.id);
   const map=t=>{const o={};for(const s of (t&&t.statistics)||[])o[s.name]={v:s.displayValue??s.value,label:s.label};return o};
@@ -514,8 +535,8 @@ async function start(){
   catch(e){$('#out').innerHTML=`<div class="card msg">Could not load data. Check your connection and try again.<br><small>${esc(e.message)}</small></div>`}
 }
 $('#pick').addEventListener('change',e=>show(e.target.value).catch(err=>$('#out').innerHTML=`<div class="card msg">Error: ${esc(err.message)}</div>`));
-$('#refresh').addEventListener('click',start);
-start();
+$('#refresh').addEventListener('click',async()=>{freshSince=Date.now();for(const k in seasonCache)delete seasonCache[k];for(const k in schedCache)if(!/-(\d{4})$/.test(k)||+k.slice(-4)>=curSeason)delete schedCache[k];await start()});
+start();setTimeout(pruneCache,5000);
 }
 </script>
 </body>
