@@ -45,6 +45,11 @@ tr.me td{background:color-mix(in srgb,var(--hot) 14%,transparent);font-weight:80
 .news b{display:block;line-height:1.3}
 .inj{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start;padding:10px 0;border-top:1px solid var(--line)}
 .pill{color:#fff;font-size:12px;font-weight:700;padding:4px 8px;border-radius:999px;white-space:nowrap}
+.h2h{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.hh{display:flex;gap:10px;margin-top:6px}
+.hi{display:grid;justify-items:center;gap:2px}
+.hi span{width:28px;height:28px;border-radius:7px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:13px}
+.hi small{font-size:12px;color:var(--mute);white-space:nowrap}
 .msg{padding:24px;text-align:center;color:var(--mute)}
 .foot{font-size:13px;color:var(--mute);margin-top:16px;text-align:center}
 button{font:inherit;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
@@ -120,15 +125,36 @@ async function show(id){
     ${live?`<div class="card"><h3>Live now · ${esc(live.detail)}</h3>${matchHTML(live,true)}</div>`:''}
     <div class="card"><h3>League position</h3><div class="big">${ord(me.rank)}</div><div class="sub">${esc(me.pts)} pts · ${esc(me.p)} played · GD ${esc(me.gd)}</div>
       <h3 style="margin-top:14px">Form (last 5)</h3><div class="form">${form.map(f=>`<span class="${f.res}">${f.res}</span>`).join('')||'<span class="sub">–</span>'}</div></div>
-    <div class="card"><h3>Last result${last&&last.comp?' · '+esc(last.comp):''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div>`:'<div class="sub">No result yet</div>'}</div>
-    <div class="card"><h3>Next fixture${next&&next.comp?' · '+esc(next.comp):''}</h3>${next?matchHTML(next,false)+`<div class="sub">${when(next.date)}${next.venue?' · '+esc(next.venue):''}</div><div class="sub" id="cd"></div>`:'<div class="sub">No fixture found</div>'}</div>
+    <div class="card"><h3>Last result${last&&last.comp?' · '+esc(last.comp):''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div><div class="h2h" data-opp="${esc(last.H.id==id?last.A.id:last.H.id)}"></div>`:'<div class="sub">No result yet</div>'}</div>
+    <div class="card"><h3>Next fixture${next&&next.comp?' · '+esc(next.comp):''}</h3>${next?matchHTML(next,false)+`<div class="sub">${when(next.date)}${next.venue?' · '+esc(next.venue):''}</div><div class="sub" id="cd"></div><div class="h2h" data-opp="${esc(next.H.id==id?next.A.id:next.H.id)}"></div>`:'<div class="sub">No fixture found</div>'}</div>
   </div>
   <div class="card full"><h3>Table around ${esc(me.short)}</h3><table>${head}<tbody>${mini.map(row).join('')}</tbody></table>
     <details style="margin-top:10px"><summary>Full table</summary><table>${head}<tbody>${table.map(row).join('')}</tbody></table></details></div>`;
   if(next)tick(next.date);
+  document.querySelectorAll('.h2h[data-opp]').forEach(el=>showH2H(el,id));
   injuries(id,me);
   lastSeason(id,me);
   news(id,me);
+}
+
+const schedCache={};
+const seasonEvents=(tid,y)=>schedCache[tid+'-'+y]??=j(`${SCHED(tid)}?season=${y}`).then(d=>d.events||[]).catch(()=>[]);
+async function showH2H(el,id){
+  const opp=el.dataset.opp;el.innerHTML='<div class="sub">Last 3 PL meetings…</div>';
+  const now=new Date(),cs=now.getMonth()>=6?now.getFullYear():now.getFullYear()-1;
+  const out=[],seen=new Set();
+  for(let y=cs;y>=cs-8&&out.length<3;y--){
+    const evs=await seasonEvents(id,y);
+    const ms=evs.filter(e=>!seen.has(e.id)&&!(e.league&&e.league.slug&&e.league.slug!=='eng.1')).map(e=>{seen.add(e.id);return parse(e,id)})
+      .filter(m=>m.done&&(m.H.id==opp||m.A.id==opp)).sort((a,b)=>new Date(b.date)-new Date(a.date));
+    out.push(...ms);
+  }
+  const l=out.slice(0,3).reverse();
+  if(!l.length){el.innerHTML='<div class="sub">No recent PL meetings</div>';return}
+  el.innerHTML='<div class="sub">Last '+l.length+' PL meetings</div><div class="hh">'+l.map(m=>{
+    const home=m.H.id==id,mine=home?m.H.score:m.A.score,theirs=home?m.A.score:m.H.score;
+    const yr=new Date(m.date).toLocaleDateString('en-GB',{month:'short',year:'2-digit'});
+    return `<div class="hi" title="${esc(m.H.name)} ${esc(m.H.score)}–${esc(m.A.score)} ${esc(m.A.name)}, ${esc(when(m.date))}"><span class="${m.res}">${m.res}</span><small>${esc(mine)}–${esc(theirs)} ${home?'H':'A'}</small><small>${esc(yr)}</small></div>`}).join('')+'</div>';
 }
 
 const ALIAS={"man city":"manchester city","man utd":"manchester united","spurs":"tottenham","nott'm forest":"nottingham forest","wolves":"wolverhampton"};
