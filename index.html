@@ -124,7 +124,41 @@ async function show(id){
   <div class="card full"><h3>Table around ${esc(me.short)}</h3><table>${head}<tbody>${mini.map(row).join('')}</tbody></table>
     <details style="margin-top:10px"><summary>Full table</summary><table>${head}<tbody>${table.map(row).join('')}</tbody></table></details></div>`;
   if(next)tick(next.date);
+  lastSeason(id,me);
   news(id,me);
+}
+
+const ymd=d=>`${d.getFullYear()}${String(d.getMonth()+1).padStart(2,'0')}${String(d.getDate()).padStart(2,'0')}`;
+async function lastSeason(id,me){
+  const box=document.createElement('div');box.className='card full';box.innerHTML='<h3>This time last season</h3><div class="sub">Working it out…</div>';
+  $('#out').appendChild(box);
+  try{
+    const now=new Date(),startYr=(now.getMonth()>=6?now.getFullYear():now.getFullYear()-1)-1;
+    const from=new Date(startYr,6,1),to=new Date(now.getFullYear()-1,now.getMonth(),now.getDate());
+    const [sb,fin]=await Promise.allSettled([j(`${API}/site/v2/sports/soccer/eng.1/scoreboard?dates=${ymd(from)}-${ymd(to)}&limit=1000`),j(`${STAND}?season=${startYr}`)]);
+    if(sb.status!=='fulfilled')throw sb.reason;
+    const t={};
+    for(const ev of sb.value.events||[]){
+      const c=ev.competitions&&ev.competitions[0];if(!c)continue;
+      const st=((c.status||ev.status||{}).type)||{};if(!st.completed)continue;
+      const [x,y]=c.competitors;
+      for(const [a,b] of [[x,y],[y,x]]){
+        const k=a.team.id,r=t[k]||(t[k]={id:k,name:a.team.shortDisplayName||a.team.displayName,p:0,pts:0,gf:0,ga:0});
+        const f=+sc(a.score),g=+sc(b.score);r.p++;r.gf+=f;r.ga+=g;r.pts+=f>g?3:f===g?1:0;
+      }
+    }
+    const rows=Object.values(t).sort((a,b)=>b.pts-a.pts||(b.gf-b.ga)-(a.gf-a.ga)||b.gf-a.gf||a.name.localeCompare(b.name));
+    const pos=rows.findIndex(r=>r.id==id);
+    let finTxt='';
+    if(fin.status==='fulfilled'){const g=(fin.value.children&&fin.value.children[0])||fin.value;const e=(g.standings&&g.standings.entries||[]).find(e=>e.team.id==id);if(e)finTxt=`Finished last season ${ord(stat(e,'rank'))} with ${esc(stat(e,'points'))} pts.`}
+    if(pos<0){box.innerHTML=`<h3>This time last season</h3><div class="sub">${esc(me.short)} were not in the Premier League on this date last season.</div>`;return}
+    const r=rows[pos],dPts=(+me.pts)-r.pts,dPos=(pos+1)-me.rank;
+    const diff=v=>v===0?'same place':`${v>0?'up':'down'} ${Math.abs(v)} place${Math.abs(v)===1?'':'s'}`;
+    box.innerHTML=`<h3>This time last season · ${to.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})}</h3>
+      <div class="grid"><div><div class="big">${ord(pos+1)}</div><div class="sub">${r.pts} pts · ${r.p} played · GD ${r.gf-r.ga}</div></div>
+      <div><div class="big" style="color:${dPts>0?'var(--win)':dPts<0?'var(--loss)':'inherit'}">${dPts>0?'+':''}${dPts}</div><div class="sub">points now vs then · ${diff(dPos)}</div></div></div>
+      ${finTxt?`<div class="sub" style="margin-top:8px">${finTxt}</div>`:''}`;
+  }catch(e){box.innerHTML='<h3>This time last season</h3><div class="sub">Could not load last season.</div>'}
 }
 
 async function news(id,me){
