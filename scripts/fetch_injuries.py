@@ -1,5 +1,5 @@
 """Get injury and availability news from Fantasy Premier League and save it as injuries.json."""
-import json, urllib.request, datetime
+import json, re, urllib.request, datetime
 
 URL = "https://fantasy.premierleague.com/api/bootstrap-static/"
 STATUS = {"d": "Doubtful", "i": "Injured", "s": "Suspended", "u": "Unavailable"}
@@ -11,6 +11,8 @@ out = {}
 for p in data["elements"]:
     if p.get("status") not in STATUS:
         continue
+    if re.search(r"joined|departed|left the club|on loan|transfer", p.get("news") or "", re.I):
+        continue  # player has left the club, not injured
     out.setdefault(teams[p["team"]], []).append({
         "name": f'{p.get("first_name","")} {p.get("second_name","")}'.strip(),
         "short": p.get("web_name"),
