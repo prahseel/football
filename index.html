@@ -154,8 +154,8 @@ async function show(id){
     ${live?`<div class="card"><h3>Live now · ${esc(live.detail)}</h3>${matchHTML(live,true)}</div>`:''}
     <div class="card"><h3>League position</h3><div class="big">${ord(me.rank)}</div><div class="sub">${esc(me.pts)} pts · ${esc(me.p)} played · GD ${esc(me.gd)}</div>
       <h3 style="margin-top:14px">Form (last 5)</h3><div class="form">${form.map(f=>`<span class="${f.res}">${f.res}</span>`).join('')||'<span class="sub">–</span>'}</div></div>
-    <div class="card"><h3>Last result${last&&last.comp?' · '+esc(last.comp):''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div><div class="odds" data-ev="${esc(last.evId)}" data-home="${last.H.id==id?1:0}" data-pre="1"></div><div class="h2h" data-opp="${esc(last.H.id==id?last.A.id:last.H.id)}"></div>`:'<div class="sub">No result yet</div>'}</div>
     <div class="card"><h3>Next fixture${next&&next.comp?' · '+esc(next.comp):''}</h3>${next?matchHTML(next,false)+`<div class="sub">${when(next.date)}${next.venue?' · '+esc(next.venue):''}</div><div class="sub" id="cd"></div><div class="odds" data-ev="${esc(next.evId)}" data-home="${next.H.id==id?1:0}" data-pre="0"></div><div class="h2h" data-opp="${esc(next.H.id==id?next.A.id:next.H.id)}"></div>`:'<div class="sub">No fixture found</div>'}</div>
+    <div class="card"><h3>Last result${last&&last.comp?' · '+esc(last.comp):''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div><div class="odds" data-ev="${esc(last.evId)}" data-home="${last.H.id==id?1:0}" data-pre="1"></div><div class="h2h" data-opp="${esc(last.H.id==id?last.A.id:last.H.id)}"></div>`:'<div class="sub">No result yet</div>'}</div>
   </div>
   <div class="card full"><h3>League table · tap a team to compare</h3><table>${head}<tbody id="tb">${mini.map(row).join('')}</tbody></table>
     <button id="tt" style="margin-top:10px" aria-expanded="false">Show full table</button></div>`;
