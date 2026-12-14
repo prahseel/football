@@ -133,8 +133,10 @@ async function show(id){
     <div class="card"><h3>Last result${last&&last.comp?' · '+esc(last.comp):''}</h3>${last?matchHTML(last,true)+`<div class="sub">${when(last.date)}</div><div class="odds" data-ev="${esc(last.evId)}" data-home="${last.H.id==id?1:0}" data-pre="1"></div><div class="h2h" data-opp="${esc(last.H.id==id?last.A.id:last.H.id)}"></div>`:'<div class="sub">No result yet</div>'}</div>
     <div class="card"><h3>Next fixture${next&&next.comp?' · '+esc(next.comp):''}</h3>${next?matchHTML(next,false)+`<div class="sub">${when(next.date)}${next.venue?' · '+esc(next.venue):''}</div><div class="sub" id="cd"></div><div class="odds" data-ev="${esc(next.evId)}" data-home="${next.H.id==id?1:0}" data-pre="0"></div><div class="h2h" data-opp="${esc(next.H.id==id?next.A.id:next.H.id)}"></div>`:'<div class="sub">No fixture found</div>'}</div>
   </div>
-  <div class="card full"><h3>Table around ${esc(me.short)}</h3><table>${head}<tbody>${mini.map(row).join('')}</tbody></table>
-    <details style="margin-top:10px"><summary>Full table</summary><table>${head}<tbody>${table.map(row).join('')}</tbody></table></details></div>`;
+  <div class="card full"><h3>League table</h3><table>${head}<tbody id="tb">${mini.map(row).join('')}</tbody></table>
+    <button id="tt" style="margin-top:10px" aria-expanded="false">Show full table</button></div>`;
+  {let full=false;const miniH=mini.map(row).join(''),fullH=table.map(row).join('');
+   $('#tt').addEventListener('click',e=>{full=!full;$('#tb').innerHTML=full?fullH:miniH;e.target.textContent=full?'Show less':'Show full table';e.target.setAttribute('aria-expanded',full)})}
   if(next)tick(next.date);
   document.querySelectorAll('.odds[data-ev]').forEach(showOdds);
   document.querySelectorAll('.h2h[data-opp]').forEach(el=>showH2H(el,id));
