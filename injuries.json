@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T17:37+00:00",
+ "updated": "2026-12-15T19:33+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -756,7 +756,7 @@
     "name": "Daniel Ballard",
     "short": "Ballard",
     "status": "Injured",
-    "news": "Hamstring injury - Unknown return date",
+    "news": "Hamstring injury - Expected back 2 Jan",
     "chance": 0,
     "added": "2026-09-25T21:30:10.370384Z"
    },
@@ -780,9 +780,17 @@
     "name": "Romaine Mundle",
     "short": "Mundle",
     "status": "Injured",
-    "news": "Knee injury - Unknown return date",
+    "news": "Knee injury - Expected back 2 Jan",
     "chance": 0,
     "added": "2026-09-09T14:00:08.462705Z"
+   },
+   {
+    "name": "Alan Browne",
+    "short": "Browne",
+    "status": "Injured",
+    "news": "Ankle injury - Unknown return date",
+    "chance": 0,
+    "added": "2026-12-15T19:00:06.448648Z"
    },
    {
     "name": "Omar Alderete",
