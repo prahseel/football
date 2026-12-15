@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15T13:49+00:00",
+ "updated": "2026-12-15T15:47+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -504,7 +504,7 @@
     "name": "Giovanni Leoni",
     "short": "Leoni",
     "status": "Injured",
-    "news": "Knee injury - Unknown return date",
+    "news": "Knee injury - Expected back 30 Dec",
     "chance": 0,
     "added": "2026-07-23T12:01:23.596909Z"
    },
@@ -515,6 +515,14 @@
     "news": "Foot injury - Unknown return date",
     "chance": 0,
     "added": "2026-11-03T17:00:09.626695Z"
+   },
+   {
+    "name": "Endo Wataru",
+    "short": "Endo",
+    "status": "Injured",
+    "news": "Muscular injury - Expected back 30 Jan",
+    "chance": 0,
+    "added": "2026-12-15T15:30:05.386794Z"
    },
    {
     "name": "Hugo Ekitik\u00e9",
@@ -730,7 +738,7 @@
     "name": "Tosin Adarabioyo",
     "short": "Tosin",
     "status": "Doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
+    "news": "Calf injury - 75% chance of playing",
     "chance": 75,
     "added": "2026-12-14T21:30:06.083509Z"
    },
