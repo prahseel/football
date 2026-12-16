@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16T18:51+00:00",
+ "updated": "2026-12-16T20:49+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -311,14 +311,6 @@
     "news": "Knee injury - 75% chance of playing",
     "chance": 75,
     "added": "2026-12-03T17:00:06.221627Z"
-   },
-   {
-    "name": "Oscar Mingueza",
-    "short": "Mingueza",
-    "status": "Doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-13T21:00:06.471328Z"
    }
   ],
   "Everton": [
