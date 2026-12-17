@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T14:54+00:00",
+ "updated": "2026-12-17T16:49+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -465,6 +465,30 @@
     "news": "Knee injury - Unknown return date",
     "chance": 0,
     "added": "2026-07-29T18:00:10.338170Z"
+   },
+   {
+    "name": "Gabriel Gudmundsson",
+    "short": "Gudmundsson",
+    "status": "Doubtful",
+    "news": "Knock - 75% chance of playing",
+    "chance": 75,
+    "added": "2026-12-17T15:30:05.729988Z"
+   },
+   {
+    "name": "James Justin",
+    "short": "Justin",
+    "status": "Doubtful",
+    "news": "Knock - 75% chance of playing",
+    "chance": 75,
+    "added": "2026-12-17T15:30:05.741703Z"
+   },
+   {
+    "name": "Dominic Calvert-Lewin",
+    "short": "Calvert-Lewin",
+    "status": "Doubtful",
+    "news": "Knock - 75% chance of playing",
+    "chance": 75,
+    "added": "2026-12-17T15:30:05.764040Z"
    }
   ],
   "Liverpool": [
