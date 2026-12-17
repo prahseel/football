@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T20:46+00:00",
+ "updated": "2026-12-17T22:41+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -373,6 +373,14 @@
     "news": "Hamstring injury - Unknown return date",
     "chance": 0,
     "added": "2026-11-22T15:00:05.901794Z"
+   },
+   {
+    "name": "Ryan Giles",
+    "short": "Giles",
+    "status": "Injured",
+    "news": "Calf injury - Expected back 26 Dec",
+    "chance": 0,
+    "added": "2026-12-17T22:00:06.258956Z"
    },
    {
     "name": "Eliot Matazo",
