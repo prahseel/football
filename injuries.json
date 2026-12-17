@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T12:57+00:00",
+ "updated": "2026-12-17T14:54+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -205,12 +205,12 @@
     "added": "2026-10-29T22:00:09.909621Z"
    },
    {
-    "name": "Jo\u00e3o Pedro Junqueira de Jesus",
-    "short": "Jo\u00e3o Pedro",
+    "name": "Emmanuel Emegha",
+    "short": "Emegha",
     "status": "Injured",
-    "news": "Thigh injury - Unknown return date",
+    "news": "Hamstring injury - Unknown return date",
     "chance": 0,
-    "added": "2026-10-24T16:30:09.687729Z"
+    "added": "2026-12-12T18:00:05.679898Z"
    },
    {
     "name": "Aaron Anselmino",
@@ -221,20 +221,12 @@
     "added": "2026-12-01T14:30:05.580941Z"
    },
    {
-    "name": "Emmanuel Emegha",
-    "short": "Emegha",
+    "name": "Jo\u00e3o Pedro Junqueira de Jesus",
+    "short": "Jo\u00e3o Pedro",
     "status": "Doubtful",
-    "news": "Hamstring injury - 50% chance of playing",
-    "chance": 50,
-    "added": "2026-12-12T18:00:05.679898Z"
-   },
-   {
-    "name": "Mois\u00e9s Caicedo Corozo",
-    "short": "Caicedo",
-    "status": "Doubtful",
-    "news": "Back injury - 75% chance of playing",
+    "news": "Thigh injury - 75% chance of playing",
     "chance": 75,
-    "added": "2026-12-13T14:00:06.087368Z"
+    "added": "2026-10-24T16:30:09.687729Z"
    }
   ],
   "Coventry City": [
@@ -333,14 +325,6 @@
     "added": "2026-11-20T11:30:05.525769Z"
    },
    {
-    "name": "Emile Smith Rowe",
-    "short": "Smith Rowe",
-    "status": "Injured",
-    "news": "Hip injury - Expected back 26 Dec",
-    "chance": 0,
-    "added": "2026-11-20T11:30:05.541395Z"
-   },
-   {
     "name": "Oscar Bobb",
     "short": "Bobb",
     "status": "Injured",
@@ -365,11 +349,19 @@
     "added": "2026-12-06T14:30:06.458086Z"
    },
    {
+    "name": "Emile Smith Rowe",
+    "short": "Smith Rowe",
+    "status": "Doubtful",
+    "news": "Hip injury - 75% chance of playing",
+    "chance": 75,
+    "added": "2026-11-20T11:30:05.541395Z"
+   },
+   {
     "name": "Hugo Larsson",
     "short": "Larsson",
-    "status": "Injured",
-    "news": "Muscular injury - Expected back 26 Dec",
-    "chance": 0,
+    "status": "Doubtful",
+    "news": "Muscular injury - 75% chance of playing",
+    "chance": 75,
     "added": "2026-12-06T15:00:05.894880Z"
    }
   ],
@@ -389,6 +381,14 @@
     "news": "Knee injury - Unknown return date",
     "chance": 0,
     "added": "2026-07-23T12:01:23.532635Z"
+   },
+   {
+    "name": "Oli McBurnie",
+    "short": "McBurnie",
+    "status": "Injured",
+    "news": "Thigh injury - Unknown return date",
+    "chance": 0,
+    "added": "2026-12-14T21:30:06.231567Z"
    },
    {
     "name": "Matt Targett",
@@ -413,14 +413,6 @@
     "news": "Calf injury - Unknown return date",
     "chance": 0,
     "added": "2026-12-03T16:30:05.584185Z"
-   },
-   {
-    "name": "Oli McBurnie",
-    "short": "McBurnie",
-    "status": "Doubtful",
-    "news": "Thigh injury - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-14T21:30:06.231567Z"
    },
    {
     "name": "Darko Gyabi",
@@ -793,14 +785,6 @@
     "added": "2026-12-15T19:00:06.448648Z"
    },
    {
-    "name": "Wilson Isidor",
-    "short": "Isidor",
-    "status": "Doubtful",
-    "news": "Hamstring injury - 50% chance of playing",
-    "chance": 50,
-    "added": "2026-12-13T16:30:05.980255Z"
-   },
-   {
     "name": "Omar Alderete",
     "short": "Alderete",
     "status": "Doubtful",
@@ -823,6 +807,14 @@
     "news": "Unspecified injury - 75% chance of playing",
     "chance": 75,
     "added": "2026-12-17T06:00:06.941588Z"
+   },
+   {
+    "name": "Wilson Isidor",
+    "short": "Isidor",
+    "status": "Doubtful",
+    "news": "Hamstring injury - 75% chance of playing",
+    "chance": 75,
+    "added": "2026-12-13T16:30:05.980255Z"
    }
   ]
  }
