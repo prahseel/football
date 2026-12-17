@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17T04:53+00:00",
+ "updated": "2026-12-17T07:03+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -777,12 +777,28 @@
     "added": "2026-09-09T14:00:08.462705Z"
    },
    {
+    "name": "Chemsdine Talbi",
+    "short": "Talbi",
+    "status": "Injured",
+    "news": "Hamstring injury - Expected back 16 Jan",
+    "chance": 0,
+    "added": "2026-12-13T15:00:06.260755Z"
+   },
+   {
     "name": "Alan Browne",
     "short": "Browne",
     "status": "Injured",
     "news": "Ankle injury - Unknown return date",
     "chance": 0,
     "added": "2026-12-15T19:00:06.448648Z"
+   },
+   {
+    "name": "Wilson Isidor",
+    "short": "Isidor",
+    "status": "Doubtful",
+    "news": "Hamstring injury - 50% chance of playing",
+    "chance": 50,
+    "added": "2026-12-13T16:30:05.980255Z"
    },
    {
     "name": "Omar Alderete",
@@ -801,20 +817,12 @@
     "added": "2026-12-10T21:30:06.667726Z"
    },
    {
-    "name": "Chemsdine Talbi",
-    "short": "Talbi",
+    "name": "Chris Rigg",
+    "short": "Rigg",
     "status": "Doubtful",
-    "news": "Hamstring injury - 75% chance of playing",
+    "news": "Unspecified injury - 75% chance of playing",
     "chance": 75,
-    "added": "2026-12-13T15:00:06.260755Z"
-   },
-   {
-    "name": "Wilson Isidor",
-    "short": "Isidor",
-    "status": "Doubtful",
-    "news": "Hamstring injury - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-13T16:30:05.980255Z"
+    "added": "2026-12-17T06:00:06.941588Z"
    }
   ]
  }
