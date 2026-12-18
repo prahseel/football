@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T14:58+00:00",
+ "updated": "2026-12-18T20:29+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -21,6 +21,14 @@
   ],
   "Aston Villa": [
    {
+    "name": "Victor Lindel\u00f6f",
+    "short": "Lindel\u00f6f",
+    "status": "Injured",
+    "news": "Hamstring injury - Expected back 2 Jan",
+    "chance": 0,
+    "added": "2026-12-13T18:00:05.153898Z"
+   },
+   {
     "name": "Amadou Onana",
     "short": "Onana",
     "status": "Injured",
@@ -29,19 +37,11 @@
     "added": "2026-07-23T12:01:23.352497Z"
    },
    {
-    "name": "Victor Lindel\u00f6f",
-    "short": "Lindel\u00f6f",
-    "status": "Doubtful",
-    "news": "Hamstring injury - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-13T18:00:05.153898Z"
-   },
-   {
     "name": "Leon Goretzka",
     "short": "Goretzka",
-    "status": "Doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
-    "chance": 75,
+    "status": "Injured",
+    "news": "Unspecified injury - Expected back 16 Jan",
+    "chance": 0,
     "added": "2026-12-13T17:00:05.801147Z"
    }
   ],
@@ -76,7 +76,7 @@
     "name": "Nathan Collins",
     "short": "Collins",
     "status": "Injured",
-    "news": "Knee injury - Expected back 19 Dec",
+    "news": "Knee injury - Expected back 26 Dec",
     "chance": 0,
     "added": "2026-11-16T19:00:05.204970Z"
    },
@@ -105,36 +105,20 @@
     "added": "2026-12-11T15:00:06.153300Z"
    },
    {
+    "name": "Kaye Furo",
+    "short": "Furo",
+    "status": "Injured",
+    "news": "Foot injury - Expected back 26 Dec",
+    "chance": 0,
+    "added": "2026-09-14T14:00:09.985723Z"
+   },
+   {
     "name": "Callum Wilson",
     "short": "Wilson",
     "status": "Injured",
     "news": "Ankle injury - Expected back 19 Dec",
     "chance": 0,
     "added": "2026-11-28T16:30:05.448452Z"
-   },
-   {
-    "name": "Kaye Furo",
-    "short": "Furo",
-    "status": "Doubtful",
-    "news": "Foot injury - 25% chance of playing",
-    "chance": 25,
-    "added": "2026-09-14T14:00:09.985723Z"
-   },
-   {
-    "name": "Kristoffer Ajer",
-    "short": "Ajer",
-    "status": "Doubtful",
-    "news": "Illness - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-12T14:30:05.953302Z"
-   },
-   {
-    "name": "Yehor Yarmoliuk",
-    "short": "Yarmoliuk",
-    "status": "Doubtful",
-    "news": "Concussion - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-12T17:30:05.296008Z"
    }
   ],
   "Brighton": [
@@ -185,6 +169,14 @@
     "news": "Lack of match fitness - 50% chance of playing",
     "chance": 50,
     "added": "2026-07-23T12:01:23.432796Z"
+   },
+   {
+    "name": "Pascal Struijk",
+    "short": "Struijk",
+    "status": "Doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75,
+    "added": "2026-12-18T16:30:06.447312Z"
    }
   ],
   "Chelsea": [
@@ -284,7 +276,7 @@
     "name": "Isma\u00efla Sarr",
     "short": "Sarr",
     "status": "Injured",
-    "news": "Groin injury - Expected back 13 Dec",
+    "news": "Groin injury - Unknown return date",
     "chance": 0,
     "added": "2026-10-27T10:30:09.385934Z"
    },
@@ -297,12 +289,36 @@
     "added": "2026-07-23T12:18:56.275922Z"
    },
    {
+    "name": "Honest Ahanor",
+    "short": "Ahanor",
+    "status": "Injured",
+    "news": "Hamstring injury - Expected back 6 Jan",
+    "chance": 0,
+    "added": "2026-12-18T15:00:06.993291Z"
+   },
+   {
+    "name": "Quinten Timber",
+    "short": "Timber",
+    "status": "Injured",
+    "news": "Ankle injury - Expected back 2 Jan",
+    "chance": 0,
+    "added": "2026-12-18T15:00:07.016936Z"
+   },
+   {
     "name": "Tyrick Mitchell",
     "short": "Mitchell",
     "status": "Doubtful",
-    "news": "Knee injury - 75% chance of playing",
-    "chance": 75,
+    "news": "Knee injury - 25% chance of playing",
+    "chance": 25,
     "added": "2026-12-03T17:00:06.221627Z"
+   },
+   {
+    "name": "Cheick Doucour\u00e9",
+    "short": "Doucour\u00e9",
+    "status": "Doubtful",
+    "news": "Unspecified injury - 75% chance of playing",
+    "chance": 75,
+    "added": "2026-12-18T16:00:07.962804Z"
    }
   ],
   "Everton": [
@@ -560,8 +576,8 @@
     "name": "Virgil van Dijk",
     "short": "Virgil",
     "status": "Doubtful",
-    "news": "Knee injury - 50% chance of playing",
-    "chance": 50,
+    "news": "Knee injury - 25% chance of playing",
+    "chance": 25,
     "added": "2026-12-10T07:00:06.082425Z"
    }
   ],
@@ -701,15 +717,23 @@
     "added": "2026-10-24T13:00:08.751863Z"
    },
    {
-    "name": "Igor Jesus Maciel da Cruz",
-    "short": "Igor Jesus",
-    "status": "Doubtful",
-    "news": "Illness - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-11T15:00:06.525441Z"
+    "name": "Chris Wood",
+    "short": "Wood",
+    "status": "Injured",
+    "news": "Hamstring injury - Expected back 5 Jan",
+    "chance": 0,
+    "added": "2026-12-18T15:00:06.781277Z"
    }
   ],
   "Spurs": [
+   {
+    "name": "Tosin Adarabioyo",
+    "short": "Tosin",
+    "status": "Injured",
+    "news": "Calf injury - Unknown return date",
+    "chance": 0,
+    "added": "2026-12-14T21:30:06.083509Z"
+   },
    {
     "name": "S\u00e1vio Moreira de Oliveira",
     "short": "S\u00e1vio",
@@ -751,28 +775,12 @@
     "added": "2026-09-11T18:00:09.154412Z"
    },
    {
-    "name": "Jan Paul van Hecke",
-    "short": "Van Hecke",
-    "status": "Doubtful",
-    "news": "Illness - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-14T20:30:05.420710Z"
-   },
-   {
-    "name": "Tosin Adarabioyo",
-    "short": "Tosin",
-    "status": "Doubtful",
-    "news": "Calf injury - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-14T21:30:06.083509Z"
-   },
-   {
-    "name": "Sandro Tonali",
-    "short": "Tonali",
-    "status": "Doubtful",
-    "news": "Unspecified injury - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-14T20:30:05.733564Z"
+    "name": "Luca Williams-Barnett",
+    "short": "Williams-Barnett",
+    "status": "Injured",
+    "news": "Fatigue - Expected back 26 Dec",
+    "chance": 0,
+    "added": "2026-12-18T15:00:06.952470Z"
    }
   ],
   "Sunderland": [
