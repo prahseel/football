@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19T07:50+00:00",
+ "updated": "2026-12-19T14:06+00:00",
  "teams": {
   "Arsenal": [
    {
@@ -73,6 +73,14 @@
   ],
   "Brentford": [
    {
+    "name": "Caoimh\u00edn Kelleher",
+    "short": "Kelleher",
+    "status": "Suspended",
+    "news": "Suspended until 30 Dec",
+    "chance": 0,
+    "added": "2026-12-19T13:30:06.583768Z"
+   },
+   {
     "name": "Nathan Collins",
     "short": "Collins",
     "status": "Injured",
@@ -92,7 +100,7 @@
     "name": "Aaron Hickey",
     "short": "Hickey",
     "status": "Injured",
-    "news": "Hamstring injury - Expected back 19 Dec",
+    "news": "Hamstring injury - Unknown return date",
     "chance": 0,
     "added": "2026-11-17T11:00:05.107723Z"
    },
@@ -100,7 +108,7 @@
     "name": "Jannik Schuster",
     "short": "Schuster",
     "status": "Injured",
-    "news": "Knock - Unknown return date",
+    "news": "Ankle injury - Unknown return date",
     "chance": 0,
     "added": "2026-12-11T15:00:06.153300Z"
    },
@@ -116,7 +124,7 @@
     "name": "Callum Wilson",
     "short": "Wilson",
     "status": "Injured",
-    "news": "Ankle injury - Expected back 19 Dec",
+    "news": "Hamstring injury - Unknown return date",
     "chance": 0,
     "added": "2026-11-28T16:30:05.448452Z"
    }
@@ -497,30 +505,6 @@
     "news": "Knee injury - Unknown return date",
     "chance": 0,
     "added": "2026-07-29T18:00:10.338170Z"
-   },
-   {
-    "name": "Gabriel Gudmundsson",
-    "short": "Gudmundsson",
-    "status": "Doubtful",
-    "news": "Knock - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-17T15:30:05.729988Z"
-   },
-   {
-    "name": "James Justin",
-    "short": "Justin",
-    "status": "Doubtful",
-    "news": "Knock - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-17T15:30:05.741703Z"
-   },
-   {
-    "name": "Dominic Calvert-Lewin",
-    "short": "Calvert-Lewin",
-    "status": "Doubtful",
-    "news": "Knock - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-17T15:30:05.764040Z"
    }
   ],
   "Liverpool": [
@@ -667,20 +651,12 @@
     "added": "2026-12-06T14:30:06.617747Z"
    },
    {
-    "name": "Anthony Elanga",
-    "short": "Elanga",
+    "name": "Dan Burn",
+    "short": "Burn",
     "status": "Doubtful",
-    "news": "Illness - 75% chance of playing",
+    "news": "Ankle injury - 75% chance of playing",
     "chance": 75,
-    "added": "2026-12-12T21:00:05.776843Z"
-   },
-   {
-    "name": "Joe Willock",
-    "short": "Willock",
-    "status": "Doubtful",
-    "news": "Illness - 75% chance of playing",
-    "chance": 75,
-    "added": "2026-12-12T21:00:05.788155Z"
+    "added": "2026-12-19T14:00:06.777294Z"
    }
   ],
   "Nott'm Forest": [
